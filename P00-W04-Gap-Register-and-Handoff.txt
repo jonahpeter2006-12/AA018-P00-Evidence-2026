@@ -1,6 +1,6 @@
 ﻿PROJECT 20 — ENTERPRISE PROCUREMENT & STRATEGIC SOURCING INTELLIGENCE PLATFORM
 P00 — W04 GAP REGISTER AND P01 HANDOFF
-===============================================================
+==========================================================================
 
 BASELINE SOURCE
 Repository: https://github.com/jonahpeter2006-12/AA018-Purchase-Request-Routing-Intelligence.git
@@ -8,104 +8,210 @@ Branch: master
 Source commit: d2be3b794d420e32706e337a0c39e70813ad9118
 Git tree: 338357e5a5206426e188402f3f40330301798cd2
 
-SCOPE
-This register records inherited observations and limitations found during
-P00 characterization. It does not authorize implementation or policy
-changes. P01 requires separate authorization.
+SCOPE AND INTERPRETATION
+------------------------
+This register records inherited observations and limitations identified
+during P00 characterization of the pinned application source.
+
+It does not authorize implementation, policy changes, production
+integration, or changes to deterministic procurement decision authority.
+P01 requires separate project authorization.
+
+"Not identified in inspected source" does not establish that a capability
+does not exist elsewhere. "Unverified" means P00 did not establish the
+capability through the inspected source or executed validation.
 
 GAP REGISTER
 ------------
 
 G01 — Backend audit durability
+Owner: Project team
+Status: Open
+Target phase: P01 candidate
+
 Observation:
 The frontend source explicitly states that backend audit records are
 stored in memory and reset when the backend restarts. The workflow
 service constructs an AuditService instance during initialization.
+
 Evidence:
 backend/app/services/purchase_workflow_service.py
 frontend/src/App.tsx, lines 1293-1302
-Risk:
+
+Impact:
 Audit history may not survive backend restarts or redeployments.
+Durable historical audit continuity is not established.
+
+Closure criteria:
+Document and implement an approved durable persistence approach.
+Demonstrate that audit records survive a backend restart and remain
+retrievable. Add automated persistence and recovery tests.
+
 P01 consideration:
-Evaluate durable audit persistence, retention, and recovery requirements.
-Status: CONFIRMED BASELINE LIMITATION.
+Evaluate durable audit persistence, retention, recovery, and access
+requirements.
 
 G02 — Browser-local request history and review notes
+Owner: Project team
+Status: Open
+Target phase: P01 candidate
+
 Observation:
 Recent cases are loaded and saved using window.localStorage. The UI
 states that review notes are browser-local and are not saved to the
 backend or shared with other systems.
+
 Evidence:
 frontend/src/App.tsx, lines 238-255, 1238-1241, 1293-1302
-Risk:
+
+Impact:
 History and review status are not centrally available across browsers
-or users.
+or users and may be lost when browser data is cleared.
+
+Closure criteria:
+Define the approved shared case-history model. Demonstrate that
+authorized users can retrieve consistent case history and notes across
+sessions and devices. Add access-control and persistence tests.
+
 P01 consideration:
-Evaluate authenticated, shared case-history persistence.
-Status: CONFIRMED BASELINE LIMITATION.
+Evaluate authenticated, shared case-history persistence and user access.
 
 G03 — Budget threshold policy configuration
+Owner: Project team
+Status: Open
+Target phase: P01 candidate
+
 Observation:
 BudgetAgent defaults amount_threshold to Decimal("50000.00").
 PurchaseWorkflowService constructs BudgetAgent() without an override.
+
 Evidence:
 backend/app/agents/budget_agent.py
 backend/app/services/purchase_workflow_service.py
-Risk:
+
+Impact:
 The current workflow uses a code-defined default rather than a
 demonstrated externally managed policy configuration.
+
+Closure criteria:
+Obtain an approved policy configuration requirement. Implement or
+document the authorized configuration mechanism. Test threshold
+boundary cases and verify audit traceability of the applied policy.
+
 P01 consideration:
 Evaluate policy configuration, ownership, versioning, and auditability.
-Status: CONFIRMED CURRENT DEFAULT; EXTERNAL POLICY MANAGEMENT NOT DEMONSTRATED.
 
 G04 — Enterprise system integration
+Owner: Project team
+Status: Unverified
+Target phase: Future investigation
+
 Observation:
 No SAP or Oracle integration references were identified in the
 inspected application source. The inspected workflow uses request
 fields and local agents.
-Risk:
+
+Impact:
 Live ERP, finance, and supplier data synchronization is not established
-by this baseline.
-P01 consideration:
+by this baseline. This is not a claim that such integrations do not
+exist outside the inspected source.
+
+Evidence:
+Inspected AA018 source baseline.
+P00 source reconciliation and characterization records.
+
+Closure criteria:
+Confirm target enterprise systems and approved integration scope.
+Document interface, authentication, data mapping, and read-only
+boundaries. Validate an approved non-production connectivity or
+interface-contract test.
+
+Future consideration:
 Assess required enterprise integration boundaries and data contracts.
-Status: NOT IDENTIFIED IN INSPECTED SOURCE; NOT A CLAIM ABOUT EXTERNAL SYSTEMS.
 
 G05 — Retrieval and vector capabilities
+Owner: Project team
+Status: Unverified
+Target phase: Future investigation
+
 Observation:
 No vector or embedding implementation was identified in the inspected
 application source.
-Risk:
+
+Impact:
 The baseline does not demonstrate vector-based retrieval or a
 retrieval-augmented procurement knowledge workflow.
-P01 consideration:
+
+Evidence:
+Inspected AA018 source baseline.
+P00 source reconciliation and characterization records.
+
+Closure criteria:
+Establish whether retrieval is required by approved requirements.
+If required, document data sources, indexing, access controls, and
+evaluation criteria. Demonstrate retrieval quality and traceability
+using approved test data.
+
+Future consideration:
 Determine whether retrieval is required and define source governance
 before considering implementation.
-Status: NOT IDENTIFIED IN INSPECTED SOURCE.
 
 G06 — Live external LLM verification
+Owner: Project team
+Status: Not verified
+Target phase: Future validation
+
 Observation:
 P00 backend tests passed, including mocked LLM paths. The local smoke
 test completed deterministic routing using the fallback path. No live
 Gemini response was verified during P00.
-Risk:
+
+Impact:
 Live provider connectivity, credentials, latency, and response behavior
 remain unverified by this baseline run.
-P01 consideration:
-Plan a controlled provider verification with approved credentials and
-documented fallback behavior.
-Status: FALLBACK VERIFIED; LIVE PROVIDER RESPONSE NOT VERIFIED.
 
-G07 — Source/governance confirmation
+Evidence:
+P00-W03-Baseline-Validation.txt
+P00-W03-RAW-VALIDATION-ADDENDUM.txt
+
+Closure criteria:
+Run a controlled test using approved Gemini credentials. Capture
+provider/model response metadata, validation outcome, and fallback
+behavior. Confirm deterministic procurement routing remains independent
+of the LLM result.
+
+Future consideration:
+Plan controlled provider verification and document fallback acceptance
+criteria.
+
+G07 — Source and governance confirmation
+Owner: Project lead
+Status: Pending confirmation
+Target phase: P00 governance
+
 Observation:
 P00 execution authorization was received. The exact local source commit
-and supplied archive were reconciled. Formal P00 acceptance is pending
-completion review. Final upstream accepted-source confirmation remains
-pending unless separately confirmed by the project authority.
-Risk:
-Technical characterization must not be represented as formal acceptance.
-P01 consideration:
+and supplied archive were reconciled. Formal P00 acceptance remains
+pending completion review. Final upstream accepted-source confirmation
+remains pending unless separately confirmed by the project authority.
+
+Impact:
+Technical characterization must not be represented as formal source
+acceptance or formal P00 completion approval.
+
+Evidence:
+P00-Baseline-Record.txt
+P00-Completion-Summary.txt
+Candidate commit:
+d2be3b794d420e32706e337a0c39e70813ad9118
+
+Closure criteria:
+Obtain explicit project authority confirmation of the accepted
+repository, branch, commit, and Git tree. Record the approval reference
+in the P00 baseline record and review disposition.
+
+P00 governance consideration:
 Obtain completion review and separate P01 authorization.
-Status: OPEN GOVERNANCE DEPENDENCY.
 
 BASELINE VALIDATION CONTEXT
 ---------------------------
@@ -122,7 +228,7 @@ LLM smoke behavior: deterministic fallback; no live provider call verified.
 
 P01 HANDOFF — CANDIDATE INVESTIGATION ONLY
 ------------------------------------------
-1. Define durable audit storage and retention requirements.
+1. Define durable audit storage, retention, and recovery requirements.
 2. Define shared case history and user access requirements.
 3. Define configurable procurement policy and threshold governance.
 4. Identify required ERP, finance, and supplier integrations.
@@ -137,6 +243,8 @@ P00 work is characterization and baseline validation only.
 No P01 implementation is included in this record.
 No production-readiness or enterprise-compliance claim is made.
 Formal P00 baseline acceptance remains pending completion review.
+Upstream acceptance of the exact source pin remains subject to project
+authority confirmation.
 Do not commence P01 until separately authorized.
 
 END OF W04 RECORD

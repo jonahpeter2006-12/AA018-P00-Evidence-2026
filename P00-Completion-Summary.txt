@@ -1,4 +1,4 @@
-﻿PROJECT 20 - ENTERPRISE PROCUREMENT & STRATEGIC SOURCING INTELLIGENCE PLATFORM
+PROJECT 20 - ENTERPRISE PROCUREMENT & STRATEGIC SOURCING INTELLIGENCE PLATFORM
 P00 COMPLETION SUMMARY
 =============================================================================
 
@@ -44,7 +44,9 @@ W03 - Baseline validation
 
 W04 - Gap register and handoff
 - Seven inherited gaps/limitations documented.
-- Structured CSV Gap Register included.
+- Structured CSV Gap Register includes impact, ownership, status,
+  target phase, closure criteria, and evidence references.
+- Narrative handoff report aligned with all seven structured entries.
 - Candidate P01 investigation topics recorded.
 - No P01 implementation performed.
 - Gap register: RECORDED.
