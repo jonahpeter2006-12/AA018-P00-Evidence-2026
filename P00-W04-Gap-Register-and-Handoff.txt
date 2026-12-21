@@ -1,4 +1,4 @@
-﻿PROJECT 20 — ENTERPRISE PROCUREMENT & STRATEGIC SOURCING INTELLIGENCE PLATFORM
+PROJECT 20 — ENTERPRISE PROCUREMENT & STRATEGIC SOURCING INTELLIGENCE PLATFORM
 P00 — W04 GAP REGISTER AND P01 HANDOFF
 ==========================================================================
 
@@ -213,6 +213,105 @@ in the P00 baseline record and review disposition.
 P00 governance consideration:
 Obtain completion review and separate P01 authorization.
 
+G08 — Hosted deployment validation
+Owner: Project team
+Status: Not verified
+Target phase: Future validation
+
+Observation:
+P00 validation used a local backend and frontend preview. The current
+hosted deployment was not freshly tested against the pinned candidate
+source.
+
+Impact:
+Hosted health, deployed commit identity, route behavior, audit retrieval,
+and frontend-to-backend connectivity are not established by P00.
+
+Evidence:
+P00-W03-Baseline-Validation.txt
+P00-W03-RAW-VALIDATION-ADDENDUM.txt
+
+Closure criteria:
+Deploy the approved candidate source to an authorized hosted
+environment. Record deployed commit identity, health response, route
+smoke result, audit retrieval evidence, and frontend-to-backend
+connectivity.
+
+G09 — Browser end-to-end validation
+Owner: Project team
+Status: Not verified
+Target phase: Future validation
+
+Observation:
+Frontend preview returned HTTP 200, but interactive browser workflows
+and end-to-end request submission and audit retrieval were not verified.
+
+Impact:
+A successful preview HTTP response does not establish that the complete
+interactive procurement workflow works in a browser.
+
+Evidence:
+P00-W03-Baseline-Validation.txt
+P00-W03-RAW-VALIDATION-ADDENDUM.txt
+
+Closure criteria:
+Execute documented browser workflows against the approved candidate
+deployment. Capture request submission, decision display, trace
+inspection, and audit retrieval results. Retain reproducible screenshots
+or test logs.
+
+G10 — Standalone request-response fixtures and scenario video
+Owner: Project team
+Status: Outstanding
+Target phase: P00 evidence review
+
+Observation:
+Six additional route scenarios were executed and documented, but
+separate standalone request-response fixture deliverables and a scenario
+demonstration video were not captured.
+
+Impact:
+The route characterization report and test script provide execution
+evidence, but the separately requested fixture and video artifacts are
+not available in this submission.
+
+Evidence:
+P00-W02-Route-Characterization.txt
+P00-W02-route-characterization.py
+P00-Completion-Summary.txt
+
+Closure criteria:
+Confirm whether the reviewer requires these supplemental artifacts
+for P00 closure. If required, produce sanitized request-response
+fixtures and a scenario demonstration video tied to the candidate
+source commit. Otherwise, record explicit reviewer acceptance of the
+documented test report as sufficient evidence.
+
+G11 — Historical archive line-ending normalization
+Owner: Project team
+Status: Documented
+Target phase: P00 governance
+
+Observation:
+Content comparison required line-ending normalization across 49 files.
+The historical archive and Git export were reconciled by normalized
+content, not established as byte-identical.
+
+Impact:
+The source reconciliation establishes normalized content equivalence
+for the compared files, not byte-for-byte identity of the historical
+archive and clean Git export.
+
+Evidence:
+P00-W01-Source-Reconciliation.txt
+P00-Baseline-Record.txt
+
+Closure criteria:
+Retain the original archive SHA-256, clean Git export SHA-256,
+normalization method, and 77-file comparison results in the source
+reconciliation record. Obtain reviewer acceptance of normalized
+content reconciliation as the baseline disposition. Do not claim
+byte identity.
 BASELINE VALIDATION CONTEXT
 ---------------------------
 Clean-export backend test suite: 37 passed.

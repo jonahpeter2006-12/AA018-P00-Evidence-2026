@@ -43,10 +43,10 @@ W03 - Baseline validation
 - Baseline validation: PASS WITH DOCUMENTED LIMITATIONS.
 
 W04 - Gap register and handoff
-- Seven inherited gaps/limitations documented.
+- Eleven inherited gaps/limitations documented.
 - Structured CSV Gap Register includes impact, ownership, status,
   target phase, closure criteria, and evidence references.
-- Narrative handoff report aligned with all seven structured entries.
+- Narrative handoff report aligned with all eleven structured entries.
 - Candidate P01 investigation topics recorded.
 - No P01 implementation performed.
 - Gap register: RECORDED.
@@ -86,3 +86,17 @@ formal decision. Do not commence P01 until formal P00 review is complete
 and separate P01 authorization is received.
 
 END OF P00 COMPLETION SUMMARY
+
+GAP REGISTER RECONCILIATION
+---------------------------
+The structured Gap Register contains eleven entries, G01-G11.
+
+G08: Hosted deployment validation remains unverified.
+G09: Browser end-to-end validation remains unverified.
+G10: Standalone request-response fixtures and scenario video remain
+outstanding for reviewer disposition.
+G11: Historical archive reconciliation used line-ending normalization
+across 49 files; byte identity is not claimed.
+
+These entries document limitations and closure criteria. They do not
+represent completed hosted, browser, fixture, or video validation.

@@ -1,4 +1,4 @@
-﻿PROJECT 20 - P00 BASELINE RECORD
+PROJECT 20 - P00 BASELINE RECORD
 ================================
 
 PROJECT
@@ -61,7 +61,7 @@ W03 - Baseline validation: completed.
       Frontend lint: 0 warnings, 0 errors.
       Frontend production build: passed.
       API smoke and audit retrieval: passed as recorded in W03.
-W04 - Gap register and handoff: completed; seven gaps documented.
+W04 - Gap register and handoff: completed; eleven gaps documented.
 
 KEY LIMITATIONS AND OPEN ITEMS
 ------------------------------
@@ -83,3 +83,20 @@ P00 execution evidence is assembled for completion review.
 This record does not declare formal P00 acceptance.
 P01 must not commence until the project lead completes the P00 review
 and provides the required authorization.
+
+GAP REGISTER RECONCILIATION
+---------------------------
+The W04 structured Gap Register and narrative handoff contain eleven
+entries, G01-G11.
+
+G08 records that hosted deployment validation was not performed against
+the pinned candidate source.
+G09 records that browser end-to-end acceptance was not established.
+G10 records that standalone request-response fixtures and a scenario
+video were not captured and remain subject to reviewer disposition.
+G11 records line-ending normalization across 49 files. The source
+reconciliation establishes normalized content equivalence, not
+byte-for-byte identity.
+
+These limitations remain disclosed. Their inclusion does not imply
+that the corresponding validation or supplemental artifacts exist.
