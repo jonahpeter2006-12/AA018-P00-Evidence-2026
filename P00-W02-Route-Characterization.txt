@@ -1,0 +1,60 @@
+﻿P00 — W02 ROUTE CHARACTERIZATION
+================================
+
+Source commit: d2be3b794d420e32706e337a0c39e70813ad9118
+Source export: AA018-P00-clean-source-d2be3b7
+Scope: Read-only baseline characterization. No application source changes.
+
+SOURCE-LEVEL RULE PRECEDENCE
+1. Missing required information -> REQUEST_INFO
+2. Budget unavailable or threshold exceeded -> BUDGET_REVIEW
+3. Preferred supplier with no configured exception -> PREFERRED_SUPPLIER
+4. Configured exception -> EXCEPTION_REVIEW
+5. Otherwise -> STANDARD_PROCUREMENT
+
+Default budget threshold: INR 50,000.00
+
+ADDITIONAL SCENARIOS
+W02-06 Missing category + budget unavailable:
+REQUEST_INFO / MISSING_DATA — PASS
+
+W02-07 Amount INR 60,000 + exception reason:
+BUDGET_REVIEW / BUDGET_FLAG — PASS
+
+W02-08 Preferred supplier + exception reason:
+EXCEPTION_REVIEW / EXCEPTION — PASS
+
+W02-09 Preferred supplier + no exception:
+PREFERRED_SUPPLIER / CLEAN — PASS
+
+W02-10 Standard valid request:
+STANDARD_PROCUREMENT / CLEAN — PASS
+
+W02-11 High urgency without configured exception:
+STANDARD_PROCUREMENT / CLEAN — PASS
+
+Additional scenario result: 6/6 PASS.
+For all six scenarios, recommendation, selected route, route node,
+summarize_justification node, and explanation_audit node checks passed.
+
+EXISTING TESTS
+Files:
+backend/tests/test_purchase_workflow.py
+backend/tests/test_purchase_workflow_graph.py
+
+Invocation used absolute test paths from the clean source export,
+with --rootdir set to the clean source export.
+Result: 17 passed in 0.86s.
+Exit code: 0.
+
+PowerShell Set-Location attempts using the TEMP short path failed.
+The final pytest invocation avoided directory changes and used
+absolute paths; both test files were confirmed to exist in the
+clean export. Do not treat the earlier directory-change attempts
+as successful execution evidence.
+
+W02 RESULT
+PASS — six additional scenarios and 17 existing routing/graph
+tests passed against the pinned clean source export.
+
+Governance: P00 only. This result does not authorize P01.

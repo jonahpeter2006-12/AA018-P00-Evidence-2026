@@ -1,0 +1,85 @@
+﻿PROJECT 20 - P00 BASELINE RECORD
+================================
+
+PROJECT
+-------
+Enterprise Procurement & Strategic Sourcing Intelligence Platform
+
+P00 AUTHORIZATION
+-----------------
+P00 execution was authorized by the project lead using the Project 20
+v1.0.1 documentation pack and the latest available AA018 application
+source. P00 scope was unchanged. P01 was not authorized.
+
+APPLICATION SOURCE
+------------------
+Repository:
+https://github.com/jonahpeter2006-12/AA018-Purchase-Request-Routing-Intelligence.git
+
+Branch: master
+Candidate source commit:
+d2be3b794d420e32706e337a0c39e70813ad9118
+
+Git tree:
+338357e5a5206426e188402f3f40330301798cd2
+
+The local HEAD and origin/master were verified at the candidate commit.
+Formal upstream acceptance of this exact source pin remains pending
+project authority confirmation.
+
+SOURCE RECONCILIATION
+---------------------
+Historical archive SHA-256:
+8e6888d05653485d2becf9a7c3d6536ae1371ef5ad0f8fb71fc90a1118ddbe1d
+
+Archive reconciliation:
+77 files compared; 0 missing; 0 extra; 0 content mismatches;
+0 executable mode mismatches. Line-ending normalization was applied
+for content comparison; files are not claimed to be byte-identical.
+
+Clean Git export:
+AA018-accepted-source-export.zip
+
+Clean export SHA-256:
+0736a68c08781f326019ab427fb01fe5740e06bcbf0c2f23c4eeaf80e0daf7f7
+
+FRESH REPOMIX
+-------------
+File: repomix-output-P00.xml
+Files included: 55
+Tokens: 77,757
+Characters: 283,934
+SHA-256:
+49D698AA77C710FFCC63492E5E2EEC6EC26791E0BBEED520A18D9712E26C8CA4
+
+WORKSTREAM RESULTS
+------------------
+W01 - Source reconciliation: completed.
+W02 - Route characterization: 6 of 6 additional scenarios passed.
+W03 - Baseline validation: completed.
+      Backend: 37 tests passed.
+      Frontend lint: 0 warnings, 0 errors.
+      Frontend production build: passed.
+      API smoke and audit retrieval: passed as recorded in W03.
+W04 - Gap register and handoff: completed; seven gaps documented.
+
+KEY LIMITATIONS AND OPEN ITEMS
+------------------------------
+1. Formal upstream acceptance and accepted source pin require project
+   authority confirmation.
+2. Live Gemini response was not established; deterministic fallback
+   was observed.
+3. Fresh hosted deployment validation was not performed in P00.
+4. Browser end-to-end UI acceptance was not established.
+5. Scenario video and separate request/response fixture deliverables
+   were not captured in the baseline evidence described here.
+6. Audit persistence, browser-local history, budget configuration,
+   enterprise integrations, and retrieval/vector capability remain
+   documented investigation or validation items in the Gap Register.
+
+GOVERNANCE STATUS
+-----------------
+P00 execution evidence is assembled for completion review.
+This record does not declare formal P00 acceptance.
+P01 must not commence until the project lead completes the P00 review
+and provides the required authorization.

@@ -1,0 +1,65 @@
+﻿P00 — W03 BASELINE VALIDATION
+=============================
+
+Source commit: d2be3b794d420e32706e337a0c39e70813ad9118
+Source tree: 338357e5a5206426e188402f3f40330301798cd2
+Validation target: Fresh clean Git archive export
+Clean source: AA018-P00-clean-source-d2be3b7
+
+BACKEND
+-------
+Python: 3.11.0
+Backend test suite: 37 passed
+Health endpoint: HTTP success; status healthy; case AA018; version 0.1.0
+Root endpoint: running; phase Phase 2.3 - Controlled LLM Summarization
+Purchase request: P00-SMOKE-001
+Workflow ID: WF-E93B3073
+Recommendation: PREFERRED_SUPPLIER
+Selected route: CLEAN
+Workflow errors: none
+Node trace: 9 completed nodes
+LLM provider: gemini
+LLM status: fallback
+LLM fallback used: true
+LLM validation status: not_run
+Audit reference: AUDIT-WF-E93B3073
+Audit retrieval: PASS
+Audit reference match: true
+Workflow ID match: true
+Persisted route: CLEAN
+Persisted trace nodes: 9
+
+FRONTEND
+--------
+Dependency installation: npm ci; 29 packages added; 0 vulnerabilities
+Lint: PASS; 0 warnings; 0 errors
+Production build: PASS; 17 modules transformed
+Preview server: started
+Frontend HTTP status: 200
+HTML received: true
+Application root detected: true
+
+RESULT
+------
+W03 backend and frontend baseline checks: PASS.
+Checks were executed against the fresh clean source export.
+LLM credentials were removed from the process environment for the
+fallback smoke test. No real external LLM call was established.
+No application source changes were made for P00.
+
+GOVERNANCE
+----------
+P00 only. No P01 implementation or authorization implied.
+Formal P00 baseline acceptance remains subject to completion review.
+
+RAW VALIDATION EVIDENCE
+-----------------------
+Fresh raw logs are included:
+- P00-W03-backend-tests.log (37 passed)
+- P00-W03-frontend-lint.log (0 warnings, 0 errors)
+- P00-W03-frontend-build.log (TypeScript and Vite build passed)
+
+See P00-W03-RAW-VALIDATION-ADDENDUM.txt for execution details and
+explicit scope limitations. These checks do not establish fresh hosted
+deployment validation, browser end-to-end acceptance, or live Gemini
+response verification.

@@ -1,0 +1,72 @@
+﻿PROJECT 20 — P00
+W01 — SOURCE PROVENANCE AND RECONCILIATION
+
+Application:
+AA018 — Purchase Request Routing Intelligence
+
+Repository:
+https://github.com/jonahpeter2006-12/AA018-Purchase-Request-Routing-Intelligence
+
+Branch: master
+
+Source commit:
+d2be3b794d420e32706e337a0c39e70813ad9118
+
+Git tree:
+338357e5a5206426e188402f3f40330301798cd2
+
+Local HEAD and origin/master matched at the time of verification.
+Working tree had no tracked modifications.
+
+SOURCE ARCHIVE RECONCILIATION
+Supplied archive SHA-256:
+8e6888d05653485d2becf9a7c3d6536ae1371ef5ad0f8fb71fc90a1118ddbe1d
+
+Supplied archive comparison:
+77 Git files
+77 archive files
+0 missing
+0 extra
+0 content mismatches
+0 executable mode mismatches
+
+Fresh clean Git archive export SHA-256:
+0736a68c08781f326019ab427fb01fe5740e06bcbf0c2f23c4eeaf80e0daf7f7
+
+Fresh export:
+77 files
+
+FRESH REPOMIX
+Version: 1.19.0
+Output: repomix-output-P00.xml
+SHA-256:
+0b2c5e8d39f401004db8d7c177caa37b6d122f639f79f137d47f5305d242b5dd
+
+Size: 260111 bytes
+Packed files: 55
+Tokens: 69924
+Security scan: No suspicious files detected.
+Process exit code: 0
+
+REPOMIX COVERAGE RECONCILIATION
+Clean source files: 77
+Repomix paths: 55
+Included: 55
+Excluded: 22
+Unknown paths: 0
+
+Exclusions:
+- 20 PNG/WebP visual evidence assets
+- frontend/package-lock.json
+- Existing repomix-output.xml
+
+No potential sensitive filenames were included in the Repomix output.
+The complete 77-file clean source archive is retained separately.
+
+GOVERNANCE STATUS
+P00 execution authorization: Confirmed by project lead.
+Formal P00 baseline acceptance: Pending completion review.
+Final upstream accepted-source pin / acceptance status: Record as pending unless separately confirmed by project lead.
+
+W01 technical archive-to-commit reconciliation: PASS.
+Repomix coverage: PASS WITH DOCUMENTED EXCLUSIONS.

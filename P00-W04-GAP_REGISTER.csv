@@ -1,0 +1,8 @@
+﻿"ID","Gap","Impact","Owner","Status","Phase","SourceSHA"
+"G01","Audit record durability","Audit records are in memory and reset when backend restarts","Project team","Open","P01 candidate","d2be3b794d420e32706e337a0c39e70813ad9118"
+"G02","Browser-local case history and review notes","History and notes are local to the browser, not shared backend records","Project team","Open","P01 candidate","d2be3b794d420e32706e337a0c39e70813ad9118"
+"G03","Budget threshold configuration","Default ₹50000 threshold is instantiated without an identified external policy override","Project team","Open","P01 candidate","d2be3b794d420e32706e337a0c39e70813ad9118"
+"G04","Enterprise procurement integrations","SAP or Oracle integration was not identified in inspected application source","Project team","Unverified","Future investigation","d2be3b794d420e32706e337a0c39e70813ad9118"
+"G05","Retrieval and vector capability","Vector or embedding implementation was not identified in inspected application source","Project team","Unverified","Future investigation","d2be3b794d420e32706e337a0c39e70813ad9118"
+"G06","Live Gemini verification","P00 smoke test used deterministic fallback; live Gemini response not established","Project team","Not verified","Future validation","d2be3b794d420e32706e337a0c39e70813ad9118"
+"G07","Upstream source acceptance confirmation","Formal upstream acceptance and accepted source pin require project authority confirmation","Project lead","Pending confirmation","P00 governance","d2be3b794d420e32706e337a0c39e70813ad9118"

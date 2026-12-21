@@ -1,0 +1,33 @@
+﻿P00 W03 - RAW VALIDATION EVIDENCE ADDENDUM
+==========================================
+
+Source under test:
+Clean Git export of AA018 commit d2be3b794d420e32706e337a0c39e70813ad9118
+
+Backend:
+- Test files: test_llm_service.py, test_purchase_workflow.py,
+  test_purchase_workflow_graph.py
+- Result: 37 passed in 0.74 seconds.
+- Raw log: P00-W03-backend-tests.log
+- API keys were removed from the test process environment.
+- LLM behavior was tested using the test suite; this does not establish
+  a live Gemini API response.
+
+Frontend lint:
+- Result: exit code 0.
+- 0 warnings and 0 errors.
+- Raw log: P00-W03-frontend-lint.log
+
+Frontend production build:
+- TypeScript compilation and Vite production build succeeded.
+- 17 modules transformed.
+- Build time: 157 ms.
+- Result: exit code 0.
+- Raw log: P00-W03-frontend-build.log
+
+Scope limitations:
+- These results characterize the clean source export, not a fresh hosted
+  deployment.
+- A successful production build does not establish browser interaction
+  or end-to-end UI acceptance.
+- Live Gemini response verification remains outstanding.
