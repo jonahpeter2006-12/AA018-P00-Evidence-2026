@@ -347,3 +347,137 @@ authority confirmation.
 Do not commence P01 until separately authorized.
 
 END OF W04 RECORD
+
+===============================================================================
+AUTHORITATIVE REVIEW DISPOSITION — 2026-12-21
+This section supersedes earlier provisional status and authorization statements
+in this W04 record wherever they conflict with the formal P00 review decision.
+===============================================================================
+
+1. FORMAL PROJECT DECISION
+
+Decision: PASS WITH ACCEPTED LIMITATIONS — P00 CLOSED FOR PROGRESSION.
+Project 20 adoption baseline A01 is accepted.
+P01 implementation is authorized within its published and approved scope.
+
+Accepted application repository:
+https://github.com/jonahpeter2006-12/AA018-Purchase-Request-Routing-Intelligence
+
+Accepted branch: master
+Accepted source commit:
+d2be3b794d420e32706e337a0c39e70813ad9118
+
+Accepted Git tree:
+338357e5a5206426e188402f3f40330301798cd2
+
+Reviewed evidence repository:
+https://github.com/jonahpeter2006-12/AA018-P00-Evidence-2026
+
+Reviewed evidence commit:
+bd4302c76977ea18f38e2d5e8d54c0db453e2ce9
+
+The reviewer verified source reconciliation, archive integrity, evidence
+payload hashes, Repomix checksum, and Repomix path reconciliation.
+Developer runtime test results were verified through submitted artifacts;
+the reviewer did not independently rerun runtime tests.
+
+2. RECONCILED GAP DISPOSITIONS
+
+G01 — Backend audit durability
+Status: Open.
+Target: P01.
+
+G02 — Browser-local request history and review notes
+Status: Open.
+Target: P01.
+
+G03 — Budget threshold policy configuration
+Status: Open.
+Target: P03.
+
+G04 — Enterprise system integration
+Status: Unverified.
+Target: P02 source contracts and P11 integration qualification.
+
+G05 — Retrieval and vector capabilities
+Status: Advisory only.
+No vector infrastructure is authorized without an approved requirement.
+
+G06 — Live external LLM verification
+Status: Not verified.
+Target: P10 controlled AI qualification.
+
+G07 — Source and governance confirmation
+Status: Closed for Project 20 adoption.
+The formal acceptance decision satisfies the Project 20 source-acceptance
+and governance dependency. This does not certify every separate upstream
+Agentic AI program requirement.
+
+G08 — Hosted deployment validation
+Status: Not verified.
+Retain for applicable deployment and operational qualification.
+
+G09 — Browser end-to-end validation
+Status: Not verified.
+Retain for applicable functional phases.
+
+G10 — Standalone request-response fixtures and scenario video
+Status: Accepted with recorded missing artifacts.
+The reviewer accepted the characterization script and regression evidence
+as sufficient for P00 closure. Missing artifacts remain recorded; this
+disposition does not claim they were created.
+
+G11 — Historical archive line-ending normalization
+Status: Accepted.
+Normalized source equivalence is accepted. No byte-identity claim is made.
+
+G12 — Demo budget availability and preferred-supplier flags
+Status: Open — phase requirements not yet qualified.
+Target: Applicable P03/P04/P05 requirements.
+Define permitted demo inputs and validate corresponding scenarios in the
+authorized phase.
+
+G13 — Enterprise authentication, authorization, and tenant isolation
+Status: Open.
+Target: P01.
+Define and implement approved identity, authentication, authorization,
+and tenant boundaries. Pass positive and negative authorization and
+tenant-isolation tests and obtain acceptance.
+
+3. P01 ENTRY ASSESSMENT AND SCOPE
+
+P01 must begin with a mandatory entry assessment using:
+- The accepted P00 application source commit recorded above.
+- A fresh, verified Repomix export of that exact source.
+- The governing Project 20 v1.0.1 documentation pack.
+- Recorded instructions revision and approved feeder references.
+
+P01 must remain within its published and approved scope.
+Do not expand P01 into later-phase policy configuration, enterprise
+integration, retrieval/vector infrastructure, or live AI qualification.
+
+No P01 implementation is included in this P00 evidence record.
+
+4. SECURITY AND OPERATING RESTRICTIONS
+
+Until enterprise authentication, authorization, and tenant-isolation
+controls are implemented and accepted, restrict the inherited baseline
+to synthetic data and controlled development environments.
+
+P00 acceptance does not establish production readiness, enterprise
+security compliance, hosted deployment qualification, or completion of
+the separately tracked functional and operational gaps.
+
+5. REVIEWER HOUSEKEEPING
+
+The Repomix exclusion description must be corrected in the next
+documentation update. The reviewed Repomix includes
+frontend/package-lock.json and excludes evidence/FUNCTIONAL_VALIDATION.md.
+
+The reviewed evidence ZIP checksum was:
+AF0911C4B147B8191DF4ED83A3DC2F3E4CE45974489D0F6C59532A2E669C4318
+
+No standalone corrective submission or repeat P00 execution is required.
+
+END OF AUTHORITATIVE REVIEW DISPOSITION
+===============================================================================

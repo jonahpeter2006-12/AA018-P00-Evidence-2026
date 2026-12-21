@@ -57,7 +57,7 @@ Unknown paths: 0
 
 Exclusions:
 - 20 PNG/WebP visual evidence assets
-- frontend/package-lock.json
+- evidence/FUNCTIONAL_VALIDATION.md
 - Existing repomix-output.xml
 
 No potential sensitive filenames were included in the Repomix output.
@@ -65,8 +65,11 @@ The complete 77-file clean source archive is retained separately.
 
 GOVERNANCE STATUS
 P00 execution authorization: Confirmed by project lead.
-Formal P00 baseline acceptance: Pending completion review.
-Final upstream accepted-source pin / acceptance status: Record as pending unless separately confirmed by project lead.
+Formal P00 decision: PASS WITH ACCEPTED LIMITATIONS - P00 CLOSED FOR
+PROGRESSION.
+Project 20 baseline adoption (A01): ACCEPTED.
+P01 implementation: AUTHORIZED within the published and approved scope.
+Accepted source commit: d2be3b794d420e32706e337a0c39e70813ad9118.
 
 W01 technical archive-to-commit reconciliation: PASS.
 Repomix coverage: PASS WITH DOCUMENTED EXCLUSIONS.

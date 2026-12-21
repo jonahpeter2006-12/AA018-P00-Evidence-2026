@@ -10,8 +10,9 @@ Candidate source commit: d2be3b794d420e32706e337a0c39e70813ad9118
 Git tree: 338357e5a5206426e188402f3f40330301798cd2
 
 The local HEAD and origin/master were verified at this candidate commit.
-Formal upstream acceptance of this exact source pin remains pending
-project authority confirmation.
+The project lead formally accepted this source pin for Project 20
+baseline adoption. This does not independently certify every separate
+upstream Agentic AI program requirement.
 
 WORK PACKAGE STATUS
 -------------------
@@ -72,18 +73,29 @@ EVIDENCE PACKAGE CONTENTS
 GOVERNANCE
 ----------
 P00 execution authorization: RECEIVED.
-Formal P00 baseline acceptance: PENDING COMPLETION REVIEW.
-Upstream accepted-source confirmation: PENDING/UNRESOLVED.
-P01 authorization: NOT GRANTED.
-No P01 implementation is included.
+Formal P00 decision: PASS WITH ACCEPTED LIMITATIONS - P00 CLOSED FOR
+PROGRESSION.
+Project 20 baseline adoption (A01): ACCEPTED.
+P01 implementation: AUTHORIZED within the published and approved scope.
+No P01 implementation is included in this P00 evidence package.
 No production-readiness or enterprise-compliance claim is made.
 
 SUBMISSION POSITION
 -------------------
-P00 execution evidence is assembled for project completion review.
-Submit the evidence package for review and await the project lead's
-formal decision. Do not commence P01 until formal P00 review is complete
-and separate P01 authorization is received.
+P00 is closed for progression under the formal decision:
+PASS WITH ACCEPTED LIMITATIONS.
+A01 is accepted for Project 20 baseline adoption.
+P01 is authorized within the published and approved scope.
+
+P01 must begin with the mandatory entry assessment using the accepted
+P00 source commit, a fresh verified Repomix, and Project 20 v1.0.1
+documentation. Record the instructions revision and approved feeder
+references before implementation.
+
+Do not expand P01 into later-phase policy, integration, retrieval, or
+live-AI work. Until enterprise authentication, authorization, and tenant
+isolation are implemented and accepted, restrict the inherited baseline
+to synthetic data and controlled development environments.
 
 END OF P00 COMPLETION SUMMARY
 
@@ -100,3 +112,27 @@ across 49 files; byte identity is not claimed.
 
 These entries document limitations and closure criteria. They do not
 represent completed hosted, browser, fixture, or video validation.
+FORMAL REVIEW DISPOSITION
+-------------------------
+Decision: PASS WITH ACCEPTED LIMITATIONS - P00 CLOSED FOR PROGRESSION.
+A01: ACCEPTED FOR PROJECT 20 BASELINE ADOPTION.
+P01: AUTHORIZED within the published and approved scope.
+
+Reviewer dispositions:
+- G01 and G02: P01.
+- G03: P03.
+- G04: P02 source contracts and P11 integration qualification.
+- G05: Advisory only; no vector infrastructure without an approved
+  requirement.
+- G06: P10 controlled AI qualification.
+- G07: Project 20 adoption dependency closed.
+- G08: Retain for applicable deployment and operational qualification.
+- G09: Retain for applicable functional phases.
+- G10: Characterization script and regression evidence accepted for
+  P00 closure; missing supplemental artifacts remain recorded.
+- G11: Normalized source equivalence accepted; byte identity is not
+  claimed.
+- G12: Demo budget availability and preferred-supplier flags under
+  applicable P03/P04/P05 requirements.
+- G13: Enterprise authentication, authorization, and tenant isolation
+  remain an explicit P01 requirement.

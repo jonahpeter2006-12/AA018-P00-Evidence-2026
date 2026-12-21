@@ -24,8 +24,10 @@ Git tree:
 338357e5a5206426e188402f3f40330301798cd2
 
 The local HEAD and origin/master were verified at the candidate commit.
-Formal upstream acceptance of this exact source pin remains pending
-project authority confirmation.
+The project lead formally accepted this exact source pin for Project 20
+baseline adoption. The acceptance decision is recorded in the P00 review
+disposition. This does not independently certify every separate upstream
+Agentic AI program requirement.
 
 SOURCE RECONCILIATION
 ---------------------
@@ -79,10 +81,15 @@ KEY LIMITATIONS AND OPEN ITEMS
 
 GOVERNANCE STATUS
 -----------------
-P00 execution evidence is assembled for completion review.
-This record does not declare formal P00 acceptance.
-P01 must not commence until the project lead completes the P00 review
-and provides the required authorization.
+Formal P00 decision: PASS WITH ACCEPTED LIMITATIONS - P00 CLOSED FOR
+PROGRESSION.
+Project 20 baseline adoption (A01): ACCEPTED.
+P01 implementation: AUTHORIZED within the published and approved scope.
+
+P01 must begin with its mandatory entry assessment using the accepted
+P00 source commit, a fresh verified Repomix, and Project 20 v1.0.1
+documentation. Record the instructions revision and approved feeder
+references before implementation.
 
 GAP REGISTER RECONCILIATION
 ---------------------------
@@ -100,3 +107,37 @@ byte-for-byte identity.
 
 These limitations remain disclosed. Their inclusion does not imply
 that the corresponding validation or supplemental artifacts exist.
+FORMAL REVIEW DISPOSITION
+-------------------------
+Decision: PASS WITH ACCEPTED LIMITATIONS - P00 CLOSED FOR PROGRESSION.
+A01: ACCEPTED FOR PROJECT 20 BASELINE ADOPTION.
+P01: AUTHORIZED within the published and approved scope.
+
+Accepted source commit:
+d2be3b794d420e32706e337a0c39e70813ad9118
+
+Accepted Git tree:
+338357e5a5206426e188402f3f40330301798cd2
+
+G07: Project 20 adoption dependency closed by formal acceptance.
+
+Until enterprise authentication, authorization, and tenant isolation
+are implemented and accepted, restrict the inherited baseline to
+synthetic data and controlled development environments.
+EVIDENCE ZIP CHECKSUM HISTORY
+
+Current reviewed evidence ZIP checksum, as recorded by the formal reviewer:
+SHA-256:
+AF0911C4B147B8191DF4ED83A3DC2F3E4CE45974489D0F6C59532A2E669C4318
+
+Historical ZIP reconstructed from evidence commit
+414fc13bf5fd2cac37c64dd81b5a646152155905:
+SHA-256:
+C596C8F0C8B50D2DD9342828C5B22CF70DEFB263F09F99ACD224439A8F493D9F
+
+The historical reconstructed ZIP checksum is a separately calculated
+historical reference. It is not independently confirmed as the checksum
+of the originally submitted artifact.
+
+Any subsequently regenerated evidence ZIP must receive its own checksum
+record. It must not overwrite either historical checksum above.
