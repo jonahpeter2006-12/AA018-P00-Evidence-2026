@@ -32,23 +32,26 @@ P01 implementation and validation are in progress. The checks below were reprodu
 ## 3. Acceptance status
 
 ### P20-V01-01 - Tenant and business-unit isolation
-**PARTIAL**
+**VALIDATED — tested tenant and business-unit case-workspace isolation**
 
 Verified evidence:
 - PostgreSQL-backed testing demonstrated that the same external request ID submitted by two tenants creates independent cases.
 - Each tenant retrieved only its own case; cross-tenant case-detail requests returned HTTP 404.
 - Live PostgreSQL-backed tenant case-list isolation was demonstrated.
-- Live revoked-membership access returned HTTP 403. The disposable test identity and membership were removed after verification.
+- Live revoked-membership access returned HTTP 403.
 - Missing identity/scope headers returned HTTP 401.
-- Same-tenant, different-business-unit case-list isolation and cross-unit detail denial passed the FakeDB application test.
+- Same-tenant, different-business-unit isolation was previously demonstrated by the FakeDB application test and is now also demonstrated against PostgreSQL.
+- Two business units under tenant `v01-tenant-isolation` each created an independent procurement case through the running FastAPI application.
+- Unit A's case list excluded Unit B's case; Unit B's case list, before its own case was created, returned no Unit A records.
+- Cross-unit detail requests returned HTTP 404 in both directions.
+- PostgreSQL confirmed two persisted cases, one evaluation revision per case, and one audit event per case.
 - Audit and revision retrieval is bounded by the protected case-detail lookup. Legacy audit and purchase-routing endpoints returned HTTP 404 in tenant mode.
 
-Remaining limitations:
-- PostgreSQL-backed same-tenant, different-business-unit list and detail isolation has not been demonstrated.
-- No dedicated P01 jobs, search, or export endpoints are registered in the current implementation; endpoint-level isolation for those capabilities is therefore not applicable to the current scope.
-- Final acceptance review remains pending.
+Scope notes:
+- No dedicated P01 jobs, search, or export endpoints are registered in the current implementation; endpoint-level isolation for those capabilities is not applicable to the current scope.
+- This validation establishes the tested case-workspace isolation behaviour. It does not constitute formal overall P01 acceptance.
 
-Assessment: Cross-tenant isolation and revoked-membership denial are demonstrated. Business-unit isolation has application-test evidence but lacks PostgreSQL-backed integration evidence. P20-V01-01 remains PARTIAL; formal acceptance is not claimed.
+Assessment: Tenant and business-unit isolation for the implemented P01 case workspace is validated by API and PostgreSQL-backed evidence. Formal P01 acceptance remains pending.
 
 ### P20-V01-02 — Role permissions and separation of duties
 **BLOCKED / PARTIAL**
@@ -290,3 +293,39 @@ Same external request ID isolation across tenants, case-list isolation, and case
 - Security scan: no suspicious files detected.
 
 Assessment: The source snapshot is tied to the published P01 commit. Formal P01 acceptance is not claimed. Outstanding validation items remain as described above.
+## 23 December 2026 — PostgreSQL-backed same-tenant business-unit isolation
+
+Environment:
+- Dedicated local PostgreSQL 17 validation database: `aa018_v01_validation`.
+- FastAPI validation runtime: `http://127.0.0.1:8011`.
+- Authentication mode: development-only seeded headers.
+- Tenant: `v01-tenant-isolation`.
+- Business units: `v01-unit-a` and `v01-unit-b`.
+- The validation used a dedicated database and did not modify the production database.
+
+API test results:
+- Unit A submitted `V01-UNIT-A-001`; case creation returned HTTP 200.
+- Unit A's case list contained its own case.
+- Unit B's case list, before Unit B created a case, returned an empty list and did not expose Unit A's case.
+- Unit B requested Unit A's case detail; response was HTTP 404.
+- Unit B submitted `V01-UNIT-B-001`; case creation returned HTTP 200.
+- Unit A's case list after both cases existed still contained only Unit A's case.
+- Unit A requested Unit B's case detail; response was HTTP 404.
+- API health check returned healthy.
+
+Case references:
+- Unit A: `V01-UNIT-A-001`; case ID `434dbf8b-422c-4fab-a87c-59c1e3655d49`.
+- Unit B: `V01-UNIT-B-001`; case ID `d266f229-a77f-4d51-9fd8-935f1b908201`.
+
+Read-only PostgreSQL verification query result:
+
+| Tenant | Business unit | External request ID | Case ID | Status | Revisions | Audit events |
+|---|---|---|---|---|---:|---:|
+| v01-tenant-isolation | v01-unit-a | V01-UNIT-A-001 | 434dbf8b-422c-4fab-a87c-59c1e3655d49 | evaluated | 1 | 1 |
+| v01-tenant-isolation | v01-unit-b | V01-UNIT-B-001 | d266f229-a77f-4d51-9fd8-935f1b908201 | evaluated | 1 | 1 |
+
+PostgreSQL query summary: 2 rows returned. Both cases belong to the same tenant and different business units. Each case has one persisted evaluation revision and one audit event.
+
+Result: PASS — same-tenant business-unit case creation, list isolation, detail isolation, and persisted case/revision/audit records verified against PostgreSQL.
+
+This entry supersedes the earlier statement that PostgreSQL-backed same-tenant business-unit isolation had not been demonstrated. The historical test record above is retained for traceability.

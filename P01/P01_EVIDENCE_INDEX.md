@@ -40,6 +40,11 @@ Checksum file: `repomix/P01-source-repomix.sha256`
 - Frontend production build: PASS.
 - Official P00 golden routing oracle: 5/5 exact inputs matched expected recommendations and routes.
 - Live PostgreSQL-backed tenant case list/detail isolation: PASS for tested cases.
+- Same-tenant, different-business-unit PostgreSQL-backed API validation: PASS; two units created separate cases under one tenant.
+- Cross-business-unit case-list isolation: PASS; each observed list excluded the other unit's case.
+- Cross-business-unit case-detail isolation: PASS; requests in both directions returned HTTP 404.
+- PostgreSQL persistence verification: 2 cases, 2 evaluation revisions, and 2 audit events; one revision and one audit event per case.
+- Case references: Unit A `434dbf8b-422c-4fab-a87c-59c1e3655d49`; Unit B `d266f229-a77f-4d51-9fd8-935f1b908201`.
 - Six seeded roles: case-list read checks passed.
 - Append-only audit migration: applied and verified.
 - Service-level rollback test: PASS.
@@ -47,7 +52,7 @@ Checksum file: `repomix/P01-source-repomix.sha256`
 
 ## Acceptance limitations
 
-- V01-01 remains PARTIAL: same external request ID created separate Tenant A/B cases in an isolated PostgreSQL test; tenant list/detail isolation and cross-tenant HTTP 404 demonstrated. Same-tenant, different-business-unit list/detail isolation passed in the FakeDB application test, but PostgreSQL-backed BU isolation remains unverified. Revoked membership returned HTTP 403. Audit/revision access is bounded by protected case detail; legacy endpoints return HTTP 404 in tenant mode. No dedicated P01 jobs/search/export endpoints are registered. Final acceptance review pending.
+- V01-01: VALIDATED for the implemented P01 case workspace. PostgreSQL-backed API testing verified same-tenant, different-business-unit case creation, list isolation, and cross-unit detail denial (HTTP 404) in both directions. A read-only PostgreSQL query confirmed two cases under tenant `v01-tenant-isolation`, one per business unit, each with one evaluation revision and one audit event. Cross-tenant isolation, revoked-membership denial (HTTP 403), and missing-header denial (HTTP 401) were also demonstrated. No dedicated P01 jobs, search, or export endpoints are registered, so endpoint-level isolation for those capabilities is not applicable to the current implementation. Formal overall P01 acceptance remains pending.
 - V01-02 remains BLOCKED/PARTIAL: role-based read/evaluate enforcement demonstrated; focused auth tests passed 4/4. Owner-approved action permission matrix, maker-checker workflow, and denied-mutation audit evidence remain outstanding.
 - V01-03 remains PARTIAL: concurrent evaluation execution documented; PostgreSQL advisory locking inspected; one logical case with ordered revisions and matching audit events verified; post-restart API history retrieval, rollback, and zero-orphan checks demonstrated. Original job response output was not retained; final acceptance review remains pending.
 - V01-04 remains PARTIAL: official P00 golden routing comparison passed 5/5; protected workspace screenshots captured; live legacy audit GET and purchase-routing POST both returned expected 404 responses with P01_TENANT_MODE=true; final acceptance review remains pending.
