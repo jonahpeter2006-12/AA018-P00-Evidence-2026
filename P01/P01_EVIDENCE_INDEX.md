@@ -1,4 +1,4 @@
-﻿# P01 Evidence Index
+# P01 Evidence Index
 
 Date: 23 December 2026
 
@@ -47,7 +47,7 @@ Checksum file: `repomix/P01-source-repomix.sha256`
 
 ## Acceptance limitations
 
-- V01-01 remains PARTIAL: same external request ID successfully created separate Tenant A/B cases in an isolated PostgreSQL test; each tenant listed and retrieved only its own case, with cross-tenant detail returning HTTP 404. Live revoked-membership denial (HTTP 403) also demonstrated. Jobs, search, and download isolation remain untested; final acceptance review pending.
+- V01-01 remains PARTIAL: same external request ID created separate Tenant A/B cases in an isolated PostgreSQL test; tenant list/detail isolation and cross-tenant HTTP 404 demonstrated. Same-tenant, different-business-unit list/detail isolation passed in the FakeDB application test, but PostgreSQL-backed BU isolation remains unverified. Revoked membership returned HTTP 403. Audit/revision access is bounded by protected case detail; legacy endpoints return HTTP 404 in tenant mode. No dedicated P01 jobs/search/export endpoints are registered. Final acceptance review pending.
 - V01-02 remains BLOCKED/PARTIAL: role-based read/evaluate enforcement demonstrated; focused auth tests passed 4/4. Owner-approved action permission matrix, maker-checker workflow, and denied-mutation audit evidence remain outstanding.
 - V01-03 remains PARTIAL: concurrent evaluation execution documented; PostgreSQL advisory locking inspected; one logical case with ordered revisions and matching audit events verified; post-restart API history retrieval, rollback, and zero-orphan checks demonstrated. Original job response output was not retained; final acceptance review remains pending.
 - V01-04 remains PARTIAL: official P00 golden routing comparison passed 5/5; protected workspace screenshots captured; live legacy audit GET and purchase-routing POST both returned expected 404 responses with P01_TENANT_MODE=true; final acceptance review remains pending.

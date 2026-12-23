@@ -1,4 +1,4 @@
-﻿# P01 Validation Status
+# P01 Validation Status
 
 **Validation date:** 23 December 2026
 **Project:** AA018 — Purchase Request Routing Intelligence
@@ -266,7 +266,7 @@ Cleanup:
 - Live API health check returned `healthy`.
 
 Assessment:
-Same external request ID isolation across tenants, case-list isolation, and case-detail isolation demonstrated through the API and PostgreSQL. Jobs, search, and download isolation remain untested. P20-V01-01 remains PARTIAL pending those checks and final acceptance review.
+Same external request ID isolation across tenants, case-list isolation, and case-detail isolation demonstrated through the API and PostgreSQL. Same-tenant, different-business-unit list and detail isolation demonstrated by the FakeDB application test; PostgreSQL-backed business-unit isolation remains unverified. No dedicated P01 jobs, search, or export endpoints are registered, so endpoint-level isolation for those capabilities is not applicable to the current implementation. Audit and revision access is bounded by the protected case-detail lookup; legacy audit and purchase-routing endpoints return HTTP 404 in tenant mode. P20-V01-01 remains PARTIAL pending PostgreSQL-backed business-unit verification and final acceptance review.
 
 
 ## 23 December 2026 ? P01 source publication and Repomix verification
