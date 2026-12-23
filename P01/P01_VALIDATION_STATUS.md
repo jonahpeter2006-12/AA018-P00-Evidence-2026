@@ -31,16 +31,24 @@ P01 implementation and validation are in progress. The checks below were reprodu
 
 ## 3. Acceptance status
 
-### P20-V01-01 — Tenant and business-unit isolation
+### P20-V01-01 - Tenant and business-unit isolation
 **PARTIAL**
 
-Live PostgreSQL-backed API checks demonstrated tenant-scoped case listing and detail access. Tenant A saw four cases; Tenant B saw none; cross-tenant detail access returned HTTP 404.
+Verified evidence:
+- PostgreSQL-backed testing demonstrated that the same external request ID submitted by two tenants creates independent cases.
+- Each tenant retrieved only its own case; cross-tenant case-detail requests returned HTTP 404.
+- Live PostgreSQL-backed tenant case-list isolation was demonstrated.
+- Live revoked-membership access returned HTTP 403. The disposable test identity and membership were removed after verification.
+- Missing identity/scope headers returned HTTP 401.
+- Same-tenant, different-business-unit case-list isolation and cross-unit detail denial passed the FakeDB application test.
+- Audit and revision retrieval is bounded by the protected case-detail lookup. Legacy audit and purchase-routing endpoints returned HTTP 404 in tenant mode.
 
-Remaining evidence:
-- Live proof using the same external request ID in two different tenants.
-- Isolation proof for jobs, search, audit and export paths, where applicable.
-- Live revoked-membership access denial.
-- Complete request-log and role-matrix evidence.
+Remaining limitations:
+- PostgreSQL-backed same-tenant, different-business-unit list and detail isolation has not been demonstrated.
+- No dedicated P01 jobs, search, or export endpoints are registered in the current implementation; endpoint-level isolation for those capabilities is therefore not applicable to the current scope.
+- Final acceptance review remains pending.
+
+Assessment: Cross-tenant isolation and revoked-membership denial are demonstrated. Business-unit isolation has application-test evidence but lacks PostgreSQL-backed integration evidence. P20-V01-01 remains PARTIAL; formal acceptance is not claimed.
 
 ### P20-V01-02 — Role permissions and separation of duties
 **BLOCKED / PARTIAL**
