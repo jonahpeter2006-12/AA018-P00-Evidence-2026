@@ -1,0 +1,59 @@
+﻿# P01 Evidence Index
+
+Date: 23 December 2026
+
+## Source revision
+
+- Accepted P00 base revision: `d2be3b794d420e32706e337a0c39e70813ad9118`
+- P01 branch: `p01-identity-case-workspace`
+- P01 implementation commit: `edc8fd7be6036ec0e2318f9d453597810ef2c28a`
+- Application repository: https://github.com/jonahpeter2006-12/AA018-Purchase-Request-Routing-Intelligence
+- Published branch: https://github.com/jonahpeter2006-12/AA018-Purchase-Request-Routing-Intelligence/tree/p01-identity-case-workspace
+- P01 implementation is committed and pushed. The accepted P00 base remains unchanged.
+## Evidence files
+
+1. `P01_VALIDATION_STATUS.md` — validation results and acceptance gaps.
+2. `P01-source-repomix.xml` — source snapshot with working-tree diffs.
+3. `P00_GOLDEN_ORACLE_COMPARISON.md` — exact official P00 routing oracle comparison (5/5 PASS).
+4. `P01_EVIDENCE_INDEX.md` — this index.
+5. `P01-01-tenant-a-case-workspace.png` — Tenant A analyst identity and persisted case workspace.
+6. `P01-02-case-revision-audit-history.png` — persisted case detail showing two revisions and two audit events.
+
+## Repomix verification
+
+- File: `repomix/P01-source-repomix.xml`
+- File size: 352,172 bytes
+- Files packed: 70
+- Generated from Git-tracked files at the published P01 implementation commit.
+- Parsable XML mode: enabled.
+- Security scan: no suspicious files detected.
+- Source commit: `edc8fd7be6036ec0e2318f9d453597810ef2c28a`
+
+SHA-256: `8BAD54127A41F97C986734E81AE2060B722EBE203E1351FDCD345ED08730B2F5`
+
+Checksum file: `repomix/P01-source-repomix.sha256`
+## Reproduced validation
+
+- P01 workspace tests: 10 passed.
+- P00 workflow and graph tests: 17 passed.
+- Combined backend tests: 27 passed.
+- Frontend production build: PASS.
+- Official P00 golden routing oracle: 5/5 exact inputs matched expected recommendations and routes.
+- Live PostgreSQL-backed tenant case list/detail isolation: PASS for tested cases.
+- Six seeded roles: case-list read checks passed.
+- Append-only audit migration: applied and verified.
+- Service-level rollback test: PASS.
+- Orphan revision and audit checks: zero found at the time of validation.
+
+## Acceptance limitations
+
+- V01-01 remains PARTIAL: same external request ID successfully created separate Tenant A/B cases in an isolated PostgreSQL test; each tenant listed and retrieved only its own case, with cross-tenant detail returning HTTP 404. Live revoked-membership denial (HTTP 403) also demonstrated. Jobs, search, and download isolation remain untested; final acceptance review pending.
+- V01-02 remains BLOCKED/PARTIAL: role-based read/evaluate enforcement demonstrated; focused auth tests passed 4/4. Owner-approved action permission matrix, maker-checker workflow, and denied-mutation audit evidence remain outstanding.
+- V01-03 remains PARTIAL: concurrent evaluation execution documented; PostgreSQL advisory locking inspected; one logical case with ordered revisions and matching audit events verified; post-restart API history retrieval, rollback, and zero-orphan checks demonstrated. Original job response output was not retained; final acceptance review remains pending.
+- V01-04 remains PARTIAL: official P00 golden routing comparison passed 5/5; protected workspace screenshots captured; live legacy audit GET and purchase-routing POST both returned expected 404 responses with P01_TENANT_MODE=true; final acceptance review remains pending.
+
+These results do not establish final P01 acceptance.
+
+## Scope
+
+No live customer onboarding, external procurement action, or connector activation is claimed.

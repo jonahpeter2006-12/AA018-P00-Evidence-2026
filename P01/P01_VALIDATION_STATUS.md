@@ -1,0 +1,284 @@
+﻿# P01 Validation Status
+
+**Validation date:** 23 December 2026
+**Project:** AA018 — Purchase Request Routing Intelligence
+**Phase:** P01 — Identity and Case Workspace
+**Branch:** `p01-identity-case-workspace`
+**Accepted P00 base:** `d2be3b794d420e32706e337a0c39e70813ad9118`
+**P01 implementation commit:** `edc8fd7be6036ec0e2318f9d453597810ef2c28a`
+**Source status:** P01 implementation committed and pushed on `p01-identity-case-workspace`. Validation remains partial; formal P01 acceptance is not claimed.
+
+## 1. Validation summary
+
+P01 implementation and validation are in progress. The checks below were reproduced against the current working tree. This report does not declare full P01 acceptance.
+
+## 2. Reproduced passes
+
+| Check | Result | Evidence |
+|---|---|---|
+| P01 case workspace tests | PASS | 10 tests passed |
+| P00 workflow and graph regression tests | PASS | 17 tests passed |
+| Combined targeted backend tests | PASS | 27 tests passed |
+| Frontend production build | PASS | `tsc -b` and Vite build succeeded |
+| Live API health | PASS | `http://localhost:8010/health` returned healthy |
+| Live tenant case-list isolation | PASS | Tenant A returned 4 cases; Tenant B returned 0 |
+| Live cross-tenant case detail | PASS | Tenant B received HTTP 404 for a Tenant A case |
+| Live role read access | PASS | All six seeded roles received HTTP 200 |
+| PostgreSQL referential integrity | PASS | 0 orphan revisions; 0 orphan audit events |
+| Live append-only audit protection | PASS | `p01audit001` applied; UPDATE/DELETE trigger verified |
+| Runtime audit privileges | PASS | Runtime role has INSERT and SELECT, not UPDATE or DELETE |
+| Service transaction rollback | PASS | Intentional test failure left 0 test cases, revisions, and audit events |
+
+## 3. Acceptance status
+
+### P20-V01-01 — Tenant and business-unit isolation
+**PARTIAL**
+
+Live PostgreSQL-backed API checks demonstrated tenant-scoped case listing and detail access. Tenant A saw four cases; Tenant B saw none; cross-tenant detail access returned HTTP 404.
+
+Remaining evidence:
+- Live proof using the same external request ID in two different tenants.
+- Isolation proof for jobs, search, audit and export paths, where applicable.
+- Live revoked-membership access denial.
+- Complete request-log and role-matrix evidence.
+
+### P20-V01-02 — Role permissions and separation of duties
+**BLOCKED / PARTIAL**
+
+All six seeded roles successfully read the case list. Existing tests verify that an auditor cannot evaluate a case and that revoked membership is denied.
+
+Remaining:
+- Explicit owner-approved endpoint/action permission matrix.
+- Maker-checker and direct mutation denial evidence.
+- Audit evidence for denied mutation attempts.
+
+No unapproved review, approval, disposition or policy-activation workflow has been added.
+
+### P20-V01-03 — Durable case revisions and audit history
+**PARTIAL**
+
+PostgreSQL persistence, revision and audit counts, concurrent evaluation behaviour, and service transaction rollback have been exercised. The append-only audit migration is applied and verified on the live development database.
+
+Remaining:
+- Captured restart-and-replay evidence with before/after database assertions.
+- Ordered history and concurrency evidence consolidated against the official validation protocol.
+- Evidence package linking each test to its exact source state.
+
+### P20-V01-04 — Preserve deterministic P00 routing
+**PARTIAL**
+
+The targeted workflow and graph regression tests passed (17 tests). P01 workspace tests also passed (10 tests), including compatibility and tenant-mode legacy-route checks.
+
+Remaining:
+- Formal comparison against all five official RQ-01 through RQ-05 golden fixtures.
+- Protected workspace screenshots and API/UI parity evidence.
+- Exact tested P01 source revision.
+
+## 4. Scope and safety
+
+The P01 work remains limited to tenant-scoped case workspace, identity/membership checks, evaluation revisions and audit history.
+
+No external procurement transactions, supplier changes, approvals, fund reservations, external notifications or write-back integrations are claimed.
+
+The live append-only audit migration `p01audit001` was applied to the development PostgreSQL database. This does not constitute production deployment or production security certification.
+
+## 5. Source and evidence limitations
+
+- Accepted P00 base revision: `d2be3b794d420e32706e337a0c39e70813ad9118`.
+- P01 implementation commit: `edc8fd7be6036ec0e2318f9d453597810ef2c28a`; branch is published.
+- The frontend build and backend tests were run against the current working tree.
+- Existing Phase 3.1 screenshots are not represented as P01 protected-workspace evidence.
+- Fresh P01 source Repomix: `repomix/P01-source-repomix.xml` (70 files; 352,172 bytes).
+- Repomix SHA-256: `8BAD54127A41F97C986734E81AE2060B722EBE203E1351FDCD345ED08730B2F5`.
+- Application branch and commit are published; evidence repository publication is pending.
+
+## 6. Overall status
+
+**P01: TECHNICAL IMPLEMENTATION VALIDATED IN PART — NOT YET SUBMITTED FOR FINAL ACCEPTANCE.**
+
+The reproduced passes are meaningful evidence, but the outstanding tenant-isolation, role-permission, durability and golden-fixture requirements must be closed or explicitly accepted by the project owner before claiming full acceptance.
+
+## 23 December 2026 — Post-restart API history verification
+
+Live PostgreSQL container: `aa018-p01-postgres` — healthy.
+Live backend: `http://localhost:8010` — healthy.
+Authenticated Tenant A case-list GET: successful.
+
+Case:
+- External request ID: `P01-CONCURRENT-EVAL-TEST-20261223`
+- Case ID: `552c6f64-e71b-4428-946b-8a7fbb10bd89`
+- Retrieved through `GET /api/p01/cases/{case_id}` after PostgreSQL restart.
+
+Observed:
+- Two persisted revisions, numbered 1 and 2.
+- Two CASE_EVALUATED audit events.
+- Audit correlation IDs match the respective workflow IDs.
+- Revision and audit histories are returned chronologically.
+- Both revision snapshots retain the nine-node workflow trace.
+- Engine version: `aa018-p00-langgraph-2.3`.
+
+Live database integrity:
+- Cases: 4
+- Evaluation revisions: 6
+- Audit events: 6
+- Orphan revisions: 0
+- Orphan audit events: 0
+
+Assessment: Application-level retrieval of persisted revision and audit history after database restart demonstrated. V01-03 remains partial pending final acceptance review.
+
+## 23 December 2026 — Live legacy-route guard verification
+
+- Running container: `aa018-backend`.
+- Runtime setting: `P01_TENANT_MODE=true`.
+- Live request: `GET /api/audits/P01-RUNTIME-GUARD-CHECK`.
+- Observed response: HTTP `404 Not Found`.
+- Expected response: HTTP `404 Not Found`.
+- Result: PASS for the legacy audit GET guard.
+- Legacy purchase-routing POST runtime verification remains outstanding.
+
+Assessment: Live runtime protection demonstrated for the legacy audit endpoint. V01-04 remains PARTIAL pending remaining runtime verification and final acceptance review.
+
+## 23 December 2026 — Live legacy purchase-routing POST guard verification
+
+- Running container: `aa018-backend`.
+- Runtime setting: `P01_TENANT_MODE=true`.
+- Live request: `POST /api/purchase-requests/route`.
+- Synthetic request ID: `P01-RUNTIME-GUARD-TEST-20261223`.
+- Request validation: passed.
+- Observed response: HTTP `404 Not Found`.
+- Expected response: HTTP `404 Not Found`.
+- Result: PASS for the legacy purchase-routing POST guard.
+
+Assessment: Live runtime protection demonstrated for both legacy audit GET and purchase-routing POST endpoints. V01-04 remains PARTIAL pending final acceptance review.
+
+
+## 23 December 2026 — Live revoked-membership verification
+
+- Environment: local P01 development runtime.
+- Backend: `http://localhost:8010` — healthy.
+- Tenant: `p01-tenant-a`.
+- Business unit: `p01-unit-a`.
+- Test identity: disposable `p01-tenant-a:revocation-live-test-20261223`.
+- Membership role: `auditor`.
+- Membership status: `revoked`.
+- Request: authenticated `GET /api/p01/cases`.
+- Observed response: HTTP `403 Forbidden`.
+- Expected response: HTTP `403 Forbidden`.
+- Result: PASS — live API denied access to the identity with revoked membership.
+- Cleanup: disposable test membership and identity deleted after verification.
+
+Assessment: Live revoked-membership denial demonstrated. This closes the outstanding live revoked-membership check for V01-01; other V01-01 isolation requirements remain subject to final acceptance review.
+
+## 23 December 2026 — P01 role enforcement verification
+
+Focused automated tests:
+`backend/tests/test_p01_case_workspace.py`
+
+Command:
+`pytest -k "auditor_cannot_evaluate or revoked_membership or missing_headers or auth_disabled" -q`
+
+Result: 4 passed, 6 deselected.
+
+Verified:
+- Auditor can read cases but cannot evaluate a case (HTTP 403).
+- Revoked membership is denied (HTTP 403).
+- Missing identity/scope headers are denied (HTTP 401).
+- Seeded-header authentication is unavailable in production mode (HTTP 503).
+
+Source inspection:
+- Case evaluation uses `CASE_EVALUATE_ROLES`.
+- Case list and detail use `CASE_READ_ROLES`.
+- Auditor is excluded from `CASE_EVALUATE_ROLES` and included in `CASE_READ_ROLES`.
+
+Limitations:
+- Owner-approved endpoint/action permission matrix is still outstanding.
+- No maker-checker approval workflow is implemented or demonstrated.
+- Audit events for denied mutation attempts are not demonstrated.
+
+Assessment: Existing role-based endpoint enforcement demonstrated. P20-V01-02 remains BLOCKED/PARTIAL pending owner-approved permissions and separation-of-duties evidence.
+
+## 23 December 2026 — Replay history database verification
+
+Read-only PostgreSQL query against `aa018_p01`.
+
+Observed:
+- `P01-CONCURRENT-EVAL-TEST-20261223`: one logical case, 2 revisions, 2 audit events, revision numbers 1 and 2.
+- `P01-DUPLICATE-REPLAY-TEST-20261223`: one logical case, 2 revisions, 2 audit events, revision numbers 1 and 2.
+- Both cases have distinct revision numbers with no gaps or duplicates.
+
+Assessment: Persisted duplicate-evaluation history verified. PostgreSQL advisory transaction lock is present in the service implementation. This query does not independently prove simultaneous request overlap. V01-03 remains PARTIAL pending complete concurrency and replay acceptance evidence.
+
+## 23 December 2026 — Concurrent evaluation execution evidence
+
+Historical PowerShell execution record inspected.
+
+Observed test procedure:
+- Confirmed the synthetic external request ID was unused before submission.
+- Created two PowerShell background jobs using `Start-Job`.
+- Both jobs submitted the same evaluation request body to `POST /api/p01/cases/evaluate`.
+- Waited for both jobs and collected their outputs.
+- Retrieved the resulting logical case through the authenticated case-detail API.
+
+Persisted PostgreSQL verification:
+- One logical case: `P01-CONCURRENT-EVAL-TEST-20261223`.
+- Two evaluation revisions, numbered 1 and 2.
+- Two corresponding CASE_EVALUATED audit events.
+- One case ID shared by both revisions.
+
+Implementation inspection:
+- Evaluations acquire a PostgreSQL transaction-scoped advisory lock using tenant ID, business-unit ID, and external request ID.
+- Revision numbering is calculated after lock acquisition.
+- Case, revision, and audit writes commit in one transaction; exceptions trigger rollback.
+
+Evidence limitation:
+- The original background-job response output was not retained in the PowerShell history.
+- Persisted database and post-restart API evidence are available.
+- This demonstrates concurrent test execution and consistent persisted history, but does not independently establish every timing or response detail of the original requests.
+
+Assessment: Concurrent evaluation execution and durable ordered history demonstrated. V01-03 remains PARTIAL pending final acceptance review and confirmation against the complete official validation protocol.
+
+## 23 December 2026 — Same external request ID across two tenants
+
+Environment:
+- Isolated temporary PostgreSQL database: `aa018_p01_isolation_test_20261223`.
+- Temporary API: `http://127.0.0.1:8001`.
+- Original live database and API were not used for test writes.
+
+Test:
+- Submitted `P01-CROSS-TENANT-SAME-ID-20261223` as Tenant A and Tenant B.
+- Both evaluation requests returned HTTP 200.
+- Tenant A case ID: `499d3350-3c35-44a6-aa2b-52129a15b92a`.
+- Tenant B case ID: `01b22192-602f-4806-849a-3ccdd1545d64`.
+- The two case IDs were different.
+- Each tenant's case list returned its own matching case and did not expose the other tenant's case.
+- Each tenant retrieved its own case with HTTP 200.
+- Cross-tenant detail requests returned HTTP 404 for both directions.
+
+PostgreSQL verification:
+- Tenant A: one case, one revision, one audit event.
+- Tenant B: one case, one revision, one audit event.
+- Both cases retained the same external request ID under separate tenant and business-unit scopes.
+
+Cleanup:
+- Temporary API process stopped; port 8001 confirmed closed.
+- Temporary database dropped successfully.
+- Database verification showed the live `aa018_p01` database remained.
+- Live API health check returned `healthy`.
+
+Assessment:
+Same external request ID isolation across tenants, case-list isolation, and case-detail isolation demonstrated through the API and PostgreSQL. Jobs, search, and download isolation remain untested. P20-V01-01 remains PARTIAL pending those checks and final acceptance review.
+
+
+## 23 December 2026 ? P01 source publication and Repomix verification
+
+- Application branch: `p01-identity-case-workspace`
+- Published P01 commit: `edc8fd7be6036ec0e2318f9d453597810ef2c28a`
+- Accepted P00 base: `d2be3b794d420e32706e337a0c39e70813ad9118`
+- Repomix: `repomix/P01-source-repomix.xml`
+- Packed files: 70
+- Repomix bytes: 352,172
+- SHA-256: `8BAD54127A41F97C986734E81AE2060B722EBE203E1351FDCD345ED08730B2F5`
+- Generated from Git-tracked files at the committed source revision.
+- Security scan: no suspicious files detected.
+
+Assessment: The source snapshot is tied to the published P01 commit. Formal P01 acceptance is not claimed. Outstanding validation items remain as described above.
