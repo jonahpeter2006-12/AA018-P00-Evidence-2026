@@ -150,3 +150,20 @@ V01-02 remains technical validation PASS for implemented P01 scope, with formal 
 The inherited P00 gap register has been reconciled for G01, G02 and G13. Their original P00 `SourceSHA` values are retained as provenance. See `P00-W04-GAP_REGISTER.csv`.
 
 Customer-specific requirements are recorded separately in `P01_CUSTOMER_VALIDATION_QUEUE.md`; they are not silently converted into P01 implementation obligations.
+
+## 24 December 2026 — P01 source Repomix provenance
+
+- Packaged application commit: `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`
+- Application branch at packaging: `p01-identity-case-workspace`
+- Archive method: Git archive of the exact application commit, extracted to a clean temporary directory before packaging.
+- Repomix version: `1.19.0`
+- Evidence artifact: `P01_SOURCE_REPOMIX_3d8a076.xml`
+- SHA-256: `156F9D8A07E922EC0706C268D7DEC8CF168CAF1DED13A3871D7F8C64CA91E2BD`
+- Package summary: 68 files, 95,586 tokens, 367,701 characters.
+- Included source scope: `backend/**`, `frontend/**`, `docs/**`, `README.md`, `DEMO_GUIDE.md`, `docker-compose.yml`, `.gitignore` and `.dockerignore`.
+- Exclusions: evidence directories, prior phase evidence directories, `post-3.2-evidence/**`, prior Repomix outputs, backup files, frontend `node_modules` and frontend build output.
+- Packaging checks: P01 authentication, case service and case workspace test files are present; `backend/requirements.txt` is present; the untracked `p01audit001_apply.sql` is not included.
+- Repomix security scan: no suspicious files detected.
+- The archive is a source snapshot, not a claim that excluded evidence assets are contained in the Repomix. Existing README references to evidence assets remain references only.
+
+This package is tied to the exact tested application commit above. Its SHA-256 was verified again after copying it into this evidence repository. This provenance record does not change the V01 technical validation results or imply formal P01 acceptance.
