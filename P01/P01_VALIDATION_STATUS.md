@@ -450,3 +450,68 @@ Result: PASS — API restart did not lose or alter the verified case, revision o
 **TECHNICAL VALIDATION PASS FOR THE TESTED POSTGRESQL DURABILITY, CONCURRENCY AND SERVICE-ROLLBACK BEHAVIOUR — FORMAL ACCEPTANCE PENDING.**
 
 This addendum supersedes the earlier statement that captured API restart evidence was outstanding. Historical entries are retained for traceability. No overall P01 acceptance is claimed.
+## 24 December 2026 — OWNER-APPROVED PERMISSION MATRIX RECONCILIATION
+
+### Governing owner decision
+
+The owner-approved P01 permission matrix is recorded here as the governing authorization boundary. It does not expand P01 into a production procurement approval workflow.
+
+### Read permissions
+
+All six approved roles may read cases and their authorized case history and audit records, subject to authenticated identity, active membership, tenant scope and business-unit scope:
+
+- `analyst_triage`
+- `finance_review`
+- `sourcing_review`
+- `policy_owner`
+- `manager`
+- `auditor`
+
+### Mutation and review permissions
+
+- `analyst_triage`: may create cases, submit cases for evaluation, re-evaluate cases and record triage findings.
+- `finance_review`: may perform the financial-review category.
+- `sourcing_review`: may perform the supplier/sourcing-review category.
+- `policy_owner`: may perform the policy-exception review category.
+- `manager`: may perform the management-review category.
+- `auditor`: strictly read-only.
+
+No role may modify or delete audit history or execute procurement transactions. Authorization is deny-by-default and requires valid identity, active membership, tenant scope and business-unit scope.
+
+### Maker-checker requirements
+
+Independent review requires a different authenticated identity from the maker. Self-approval is prohibited. Multiple roles held by one identity do not bypass this requirement. The checker must have the required active role in the correct tenant and business unit. Duplicate effective review by the same identity for the same case revision and category is prohibited.
+
+Checker category mapping:
+- Financial review -> `finance_review`
+- Supplier/sourcing review -> `sourcing_review`
+- Policy exception -> `policy_owner`
+- Management review -> `manager`
+
+Review decisions, when implemented under a separately approved workflow, must be traceable to the relevant case revision. A manager role does not bypass maker-checker restrictions. AI has no approval authority.
+
+### Implementation-to-matrix reconciliation
+
+The committed P01 implementation provides:
+- `CASE_READ_ROLES` containing all six approved roles.
+- `CASE_EVALUATE_ROLES` restricted to `analyst_triage`.
+- PostgreSQL-backed denial auditing for tested unauthorized mutations and scope denials.
+- An append-only security audit event store.
+- Bounded maker-checker policy fixtures for self-approval, distinct checker identity, active identity, required role/scope and duplicate-review checks.
+- A category-to-role mapping fixture covering all four review categories.
+
+### Explicit implementation boundary
+
+The maker-checker checks are validation-only policy fixtures. They are not production review endpoints, approval persistence, or a business workflow. P01 does not claim that finance, sourcing, policy-owner or manager review decisions can be recorded through a production review service.
+
+Production review-recording endpoints, approval tables, procurement approvals, supplier onboarding, policy activation, transaction write-back, connectors and live customer onboarding remain outside the implemented P01 scope. They must not be added merely to demonstrate the permission matrix.
+
+Denied mutations and maker-checker violations must be rejected and security-audited when an applicable operation exists. Unauthenticated requests must not fabricate actor or tenant identity. Denials must not mutate business state. Security audit records must remain append-only and appropriately scoped.
+
+### Acceptance disposition
+
+The source and bounded tests support technical validation of the implemented P01 read/evaluate role boundaries, denial auditing and maker-checker policy rules. They do not demonstrate production review workflows or all future business actions.
+
+**V01-02 remains TECHNICAL VALIDATION PASS FOR IMPLEMENTED P01 SCOPE — FORMAL ACCEPTANCE PENDING.**
+
+This reconciliation does not declare overall P01 acceptance and does not authorize P02.

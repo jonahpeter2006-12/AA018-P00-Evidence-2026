@@ -133,3 +133,20 @@ Evidence boundaries:
 - The original 23 December background-job response output remains unavailable; the 24 December independent-session concurrency test is a separate reproduced result.
 
 V01-03 disposition: technical validation PASS for the tested PostgreSQL durability, concurrency and service-rollback behaviour; formal acceptance remains pending. See `P01_VALIDATION_STATUS.md` for the detailed procedure, identifiers and limitations. This does not declare overall P01 acceptance.
+## P01 OWNER-APPROVED PERMISSION MATRIX RECONCILIATION
+
+The owner-approved six-role matrix is reconciled in `P01_VALIDATION_STATUS.md`.
+
+- All six roles have authorized case/history/audit read access within active tenant and business-unit membership scope.
+- Case evaluation is restricted to `analyst_triage`.
+- The four review categories map to `finance_review`, `sourcing_review`, `policy_owner` and `manager`.
+- `auditor` is read-only.
+- Audit history cannot be modified or deleted; no role may execute procurement transactions.
+- Bounded maker-checker fixtures validate distinct identity, active membership, correct review role/scope and duplicate-review protection.
+- These fixtures do not constitute production review endpoints or approval persistence.
+
+V01-02 remains technical validation PASS for implemented P01 scope, with formal acceptance pending. No production review workflow or overall P01 acceptance is claimed.
+
+The inherited P00 gap register has been reconciled for G01, G02 and G13. Their original P00 `SourceSHA` values are retained as provenance. See `P00-W04-GAP_REGISTER.csv`.
+
+Customer-specific requirements are recorded separately in `P01_CUSTOMER_VALIDATION_QUEUE.md`; they are not silently converted into P01 implementation obligations.
