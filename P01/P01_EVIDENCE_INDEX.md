@@ -53,7 +53,7 @@ Checksum file: `repomix/P01-source-repomix.sha256`
 ## Acceptance limitations
 
 - V01-01: VALIDATED for the implemented P01 case workspace. PostgreSQL-backed API testing verified same-tenant, different-business-unit case creation, list isolation, and cross-unit detail denial (HTTP 404) in both directions. A read-only PostgreSQL query confirmed two cases under tenant `v01-tenant-isolation`, one per business unit, each with one evaluation revision and one audit event. Cross-tenant isolation, revoked-membership denial (HTTP 403), and missing-header denial (HTTP 401) were also demonstrated. No dedicated P01 jobs, search, or export endpoints are registered, so endpoint-level isolation for those capabilities is not applicable to the current implementation. Formal overall P01 acceptance remains pending.
-- V01-02 remains BLOCKED/PARTIAL: role-based read/evaluate enforcement demonstrated; focused auth tests passed 4/4. Owner-approved action permission matrix, maker-checker workflow, and denied-mutation audit evidence remain outstanding.
+- V01-02: technical validation PASS for implemented role enforcement, PostgreSQL-backed denied-mutation auditing, cross-business-unit membership rejection, and bounded maker-checker policy fixtures. Formal acceptance remains pending. No production review/approval workflow is claimed.
 - V01-03 remains PARTIAL: concurrent evaluation execution documented; PostgreSQL advisory locking inspected; one logical case with ordered revisions and matching audit events verified; post-restart API history retrieval, rollback, and zero-orphan checks demonstrated. Original job response output was not retained; final acceptance review remains pending.
 - V01-04 remains PARTIAL: official P00 golden routing comparison passed 5/5; protected workspace screenshots captured; live legacy audit GET and purchase-routing POST both returned expected 404 responses with P01_TENANT_MODE=true; final acceptance review remains pending.
 
@@ -62,3 +62,18 @@ These results do not establish final P01 acceptance.
 ## Scope
 
 No live customer onboarding, external procurement action, or connector activation is claimed.
+
+## 24 December 2026 — Additional V01-02 and regression evidence
+
+The following validation was reproduced after the previously indexed evidence:
+
+- PostgreSQL-backed unauthorized role mutation audit: PASS. Denied evaluation attempts by non-analyst roles were recorded as `ROLE_NOT_AUTHORIZED` with HTTP 403 and actor/tenant context; case, revision and business-audit counts did not change.
+- PostgreSQL-backed simulated maker-checker self-approval denial audit: PASS. `MAKER_CHECKER_SELF_APPROVAL` was persisted with actor identity, tenant, business unit, HTTP 403, timestamp and correlation ID. This exercised the denial-audit helper, not a production review endpoint.
+- PostgreSQL-backed cross-business-unit membership enforcement: PASS. A finance-review identity with active membership only in Unit B received HTTP 403 `NO_ACTIVE_MEMBERSHIP` when requesting Unit A. The denial was audited and business state remained unchanged.
+- Maker-checker policy fixture tests: 5 passed. These are bounded policy tests, not production review workflow tests.
+- Full backend regression: 55 passed in 1.90 seconds.
+- Frontend production build: TypeScript and Vite build passed, exit code 0.
+
+V01-02 disposition: technical validation pass for implemented P01 RBAC, durable denial auditing and bounded separation-of-duties policy checks; formal acceptance pending. No production review/approval workflow is claimed.
+
+Tested source state: working tree based on app commit `d9b092fe0d473c14a2199bf62fa96fb79e98e51c`, with uncommitted changes to `backend/app/security/p01_auth.py` and `backend/tests/test_p01_case_workspace.py`. The previously indexed Repomix does not represent this tested state. A fresh source snapshot must be generated only after the source is frozen and committed.

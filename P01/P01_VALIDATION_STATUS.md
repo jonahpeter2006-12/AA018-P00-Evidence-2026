@@ -54,14 +54,14 @@ Scope notes:
 Assessment: Tenant and business-unit isolation for the implemented P01 case workspace is validated by API and PostgreSQL-backed evidence. Formal P01 acceptance remains pending.
 
 ### P20-V01-02 — Role permissions and separation of duties
-**BLOCKED / PARTIAL**
+**TECHNICAL VALIDATION PASS — FORMAL ACCEPTANCE PENDING**
 
 All six seeded roles successfully read the case list. Existing tests verify that an auditor cannot evaluate a case and that revoked membership is denied.
 
 Remaining:
-- Explicit owner-approved endpoint/action permission matrix.
-- Maker-checker and direct mutation denial evidence.
-- Audit evidence for denied mutation attempts.
+- Owner-approved role boundaries are documented; deferred review actions remain outside the implemented P01 workflow.
+- Bounded maker-checker policy fixtures passed; no production review/approval endpoint is claimed.
+- PostgreSQL-backed denied-mutation audit and cross-business-unit membership denial were reproduced.
 
 No unapproved review, approval, disposition or policy-activation workflow has been added.
 
@@ -201,12 +201,12 @@ Source inspection:
 - Case list and detail use `CASE_READ_ROLES`.
 - Auditor is excluded from `CASE_EVALUATE_ROLES` and included in `CASE_READ_ROLES`.
 
-Limitations:
-- Owner-approved endpoint/action permission matrix is still outstanding.
-- No maker-checker approval workflow is implemented or demonstrated.
-- Audit events for denied mutation attempts are not demonstrated.
+Historical limitations recorded before the 24 December validation:
+- The owner-approved permission matrix had not yet been reconciled into the evidence.
+- Production review/approval workflow endpoints were not implemented; these remain outside the demonstrated P01 scope.
+- PostgreSQL-backed denied-mutation auditing and bounded maker-checker policy checks had not yet been reproduced.
 
-Assessment: Existing role-based endpoint enforcement demonstrated. P20-V01-02 remains BLOCKED/PARTIAL pending owner-approved permissions and separation-of-duties evidence.
+Historical assessment (superseded by the 24 December 2026 addendum): Existing role-based endpoint enforcement demonstrated. P20-V01-02 was then recorded as BLOCKED/PARTIAL. The subsequent addendum records the technical validation passes and retains formal acceptance as pending.
 
 ## 23 December 2026 — Replay history database verification
 
@@ -329,3 +329,50 @@ PostgreSQL query summary: 2 rows returned. Both cases belong to the same tenant 
 Result: PASS — same-tenant business-unit case creation, list isolation, detail isolation, and persisted case/revision/audit records verified against PostgreSQL.
 
 This entry supersedes the earlier statement that PostgreSQL-backed same-tenant business-unit isolation had not been demonstrated. The historical test record above is retained for traceability.
+
+## 24 December 2026 — P01 V01-02 role, denial-audit and separation-of-duties validation
+
+Validation environment:
+- Dedicated PostgreSQL 17.12 database: `aa018_v01_validation`.
+- Application repository branch: `p01-identity-case-workspace`.
+- Committed baseline before the tested working-tree changes: `d9b092fe0d473c14a2199bf62fa96fb79e98e51c`.
+- The tested working tree included modifications to `backend/app/security/p01_auth.py` and `backend/tests/test_p01_case_workspace.py`. These changes were not committed at the time of validation.
+- Authentication mode: development-only seeded headers.
+
+### Reproduced results
+
+| Validation | Result | Evidence |
+|---|---|---|
+| Analyst-only case evaluation and six-role case read enforcement | PASS | PostgreSQL-backed role API test; unauthorized evaluation returned 403 and reads returned 200 |
+| Durable audit for unauthorized role mutations | PASS | PostgreSQL security audit rows recorded `ROLE_NOT_AUTHORIZED`, actor, tenant, HTTP 403 and request method |
+| Durable audit for simulated maker-checker self-approval denial | PASS | `MAKER_CHECKER_SELF_APPROVAL` row persisted with actor, tenant, business unit, 403, timestamp and correlation ID |
+| Cross-business-unit checker scope rejection | PASS | Active `finance_review` identity in Unit B requested Unit A; real API returned 403 `NO_ACTIVE_MEMBERSHIP` |
+| Cross-unit denial audit | PASS | PostgreSQL security audit count increased from 7 to 8; actor, claimed Unit A and correlation ID verified |
+| Business-state preservation on rejected requests | PASS | Case, revision and business-audit counts remained unchanged during the denial checks |
+| Maker-checker policy fixture tests | PASS | 5 focused tests passed, including self-approval, distinct checker, inactive identity, wrong role/scope and duplicate review protection |
+| Full backend regression | PASS | 55 passed in 1.90 seconds |
+| Frontend production build | PASS | `tsc -b` and Vite build succeeded; exit code 0 |
+
+### Maker-checker validation boundary
+
+The five maker-checker tests exercise bounded policy-validation fixtures. They do not establish a production review or approval endpoint.
+
+The PostgreSQL `MAKER_CHECKER_SELF_APPROVAL` test directly exercised the existing denial-audit persistence helper using a synthetic validation request path containing the case and revision identifiers. It demonstrated durable denial recording and unchanged business state. It did not demonstrate an API-enforced approval workflow.
+
+The cross-business-unit test did exercise the real FastAPI case-evaluation route with a PostgreSQL-backed session. A finance checker with active membership only in `v01-unit-b` attempted access using the `v01-unit-a` scope. The API returned HTTP 403 with `NO_ACTIVE_MEMBERSHIP`, and the security audit recorded the denial. The temporary membership was removed after validation; the identity was retained because the audit row references it.
+
+No review endpoint, approval table, procurement approval workflow, supplier onboarding, policy activation, or transaction write-back was introduced.
+
+### V01-02 assessment
+
+**TECHNICAL VALIDATION PASS FOR IMPLEMENTED P01 RBAC, DENIAL AUDITING AND BOUNDED SEPARATION-OF-DUTIES POLICY CHECKS — FORMAL ACCEPTANCE PENDING.**
+
+The demonstrated P01 role enforcement, PostgreSQL denial auditing, cross-unit membership rejection, bounded maker-checker fixture checks and regression results are recorded as reproduced passes.
+
+This assessment does not claim that deferred review actions have production endpoints or that a production approval workflow exists. The owner-approved permission matrix defines authorization boundaries; it does not by itself authorize implementation of later-phase business workflows. Formal acceptance remains with the project reviewer.
+
+### Overall P01 status
+
+This addendum supersedes earlier statements in this report that PostgreSQL-backed business-unit isolation was unverified, denied-mutation audit evidence was outstanding, or the combined regression baseline was 27 tests.
+
+It does not declare overall P01 acceptance. V01-03 and V01-04 remain subject to their own evidence and acceptance review. The application source changes described above remain uncommitted, and the existing Repomix is not a snapshot of this tested working-tree state.
