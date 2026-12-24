@@ -66,25 +66,37 @@ Remaining:
 No unapproved review, approval, disposition or policy-activation workflow has been added.
 
 ### P20-V01-03 — Durable case revisions and audit history
-**PARTIAL**
+**TECHNICAL VALIDATION PASS — FORMAL ACCEPTANCE PENDING**
 
-PostgreSQL persistence, revision and audit counts, concurrent evaluation behaviour, and service transaction rollback have been exercised. The append-only audit migration is applied and verified on the live development database.
+PostgreSQL-backed validation now demonstrates durable case, revision and audit persistence; ordered concurrent evaluation history; service-level failed-write rollback; and API history retrieval across an application restart.
 
-Remaining:
-- Captured restart-and-replay evidence with before/after database assertions.
-- Ordered history and concurrency evidence consolidated against the official validation protocol.
-- Evidence package linking each test to its exact source state.
+Verified evidence:
+- Two concurrent workers used independent PostgreSQL sessions and a synchronization barrier with the same external request ID `V01-03-CONCURRENT-20261224`.
+- PostgreSQL contained one logical case, two evaluation revisions numbered 1 and 2, and two corresponding `CASE_EVALUATED` audit events.
+- A controlled service exception was injected after database flush during a separate rollback test. A fresh independent PostgreSQL session found zero case, revision and audit rows for the failed request.
+- API restart verification used synthetic request ID `V01-03-API-RESTART-20261224-001`, case ID `4d1c3dc9-5cf7-470d-8730-77a7b7a56afd`, on `http://127.0.0.1:8011`.
+- Before and after restarting the dedicated API process, the case-detail endpoint returned the same case ID, request snapshot, decision snapshot, audit event type, audit correlation ID and audit payload.
+- The post-restart case retained exactly one evaluation revision and one `CASE_EVALUATED` audit event. A direct PostgreSQL query independently confirmed one revision and one audit event for that case.
+- The earlier PostgreSQL integrity query recorded zero orphan revisions and zero orphan audit events for its observed database snapshot.
+- The append-only audit migration and runtime audit privileges were independently verified in the validation database.
 
+Validation boundaries:
+- The rollback test proves application transaction rollback after flush under PostgreSQL. It does not claim a forced database-server failure or a process crash during commit.
+- The earlier zero-orphan result is tied to its recorded database snapshot; it is not represented as a new global orphan scan during the API restart test.
+- The original 23 December PowerShell background-job response output was not retained. The 24 December independent-session concurrency test provides a separate reproduced concurrency result.
+- Formal acceptance remains with the project reviewer.
 ### P20-V01-04 — Preserve deterministic P00 routing
-**PARTIAL**
+**TECHNICAL VALIDATION PASS — FORMAL ACCEPTANCE PENDING**
 
-The targeted workflow and graph regression tests passed (17 tests). P01 workspace tests also passed (10 tests), including compatibility and tenant-mode legacy-route checks.
+The five official RQ-01 through RQ-05 fixtures were replayed through the P01 FastAPI evaluation endpoint against the PostgreSQL validation database. All five recommendations and selected route-condition codes matched the official oracle.
 
-Remaining:
-- Formal comparison against all five official RQ-01 through RQ-05 golden fixtures.
-- Protected workspace screenshots and API/UI parity evidence.
-- Exact tested P01 source revision.
+The PostgreSQL records were independently queried after evaluation: five cases, five evaluation revisions, and five CASE_EVALUATED audit events, exactly one of each per fixture.
 
+With P01_TENANT_MODE=true, the legacy audit GET and legacy purchase-routing POST both returned HTTP 404 through the FastAPI TestClient. The POST used a valid request payload, so the observed 404 represents the legacy route guard rather than request validation.
+
+The existing protected workspace screenshots remain part of this evidence package.
+
+Formal acceptance remains with the project reviewer.
 ## 4. Scope and safety
 
 The P01 work remains limited to tenant-scoped case workspace, identity/membership checks, evaluation revisions and audit history.
@@ -107,7 +119,7 @@ The live append-only audit migration `p01audit001` was applied to the developmen
 
 **P01: TECHNICAL IMPLEMENTATION VALIDATED IN PART — NOT YET SUBMITTED FOR FINAL ACCEPTANCE.**
 
-The reproduced passes are meaningful evidence, but the outstanding tenant-isolation, role-permission, durability and golden-fixture requirements must be closed or explicitly accepted by the project owner before claiming full acceptance.
+The reproduced passes provide technical evidence for the implemented scope. Formal P01 acceptance, including reviewer disposition of the recorded scope boundaries and evidence limitations, remains pending.
 
 ## 23 December 2026 — Post-restart API history verification
 
@@ -376,3 +388,65 @@ This assessment does not claim that deferred review actions have production endp
 This addendum supersedes earlier statements in this report that PostgreSQL-backed business-unit isolation was unverified, denied-mutation audit evidence was outstanding, or the combined regression baseline was 27 tests.
 
 It does not declare overall P01 acceptance. V01-03 and V01-04 remain subject to their own evidence and acceptance review. The application source changes described above were subsequently committed as `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`. The refreshed Repomix at `repomix/P01-source-repomix.xml` represents that committed source revision. The application commit has not yet been pushed.
+
+## 24 December 2026 — P01 V01-03 PostgreSQL transaction, concurrency and API restart validation
+
+Validation environment:
+- Dedicated PostgreSQL 17.12 database: `aa018_v01_validation`.
+- FastAPI validation runtime: `http://127.0.0.1:8011`.
+- Development-only seeded-header authentication.
+- Synthetic validation data only.
+
+### Concurrent evaluation
+
+- Two workers used independent PostgreSQL sessions and a synchronization barrier.
+- Both evaluated external request ID `V01-03-CONCURRENT-20261224`.
+- PostgreSQL verification found one logical case, two evaluation revisions numbered 1 and 2, and two corresponding `CASE_EVALUATED` audit events.
+- The service implementation uses a PostgreSQL transaction-scoped advisory lock scoped by tenant, business unit and external request ID.
+
+Result: PASS — concurrent evaluation produced one logical case with ordered, persisted revisions and corresponding audit history.
+
+### Failed-write rollback and atomicity
+
+- A controlled exception was injected into the service commit path after database flush.
+- The service rollback path was exercised against PostgreSQL.
+- A fresh independent database session queried the failed request.
+- No case, evaluation revision or audit event remained for that failed request.
+
+Result: PASS — application transaction rollback after flush left no partial case/revision/audit records.
+
+Boundary: This test does not simulate a PostgreSQL server failure or a process crash during commit.
+
+### API restart and durable history
+
+Synthetic case:
+- External request ID: `V01-03-API-RESTART-20261224-001`.
+- Case ID: `4d1c3dc9-5cf7-470d-8730-77a7b7a56afd`.
+- Workflow: `P01-5CE1D50AD910`.
+- Audit reference: `AUDIT-P01-5CE1D50AD910`.
+- Engine: `aa018-p00-langgraph-2.3`.
+
+Procedure and observations:
+- Created the case through the authenticated `POST /api/p01/cases/evaluate` endpoint.
+- Retrieved its case detail before restarting the dedicated API process.
+- Stopped and restarted only the Uvicorn process on port 8011; PostgreSQL remained running.
+- Confirmed the restarted API health endpoint returned healthy.
+- Retrieved the same case detail after restart.
+- Before/after comparisons passed for case ID, request snapshot, decision snapshot, audit event type, audit correlation ID and audit payload.
+- The case retained exactly one evaluation revision and one `CASE_EVALUATED` audit event.
+- A direct PostgreSQL query independently confirmed the database, case ID, request ID, one revision and one audit event.
+
+Result: PASS — API restart did not lose or alter the verified case, revision or audit history.
+
+### Integrity and evidence boundaries
+
+- The earlier PostgreSQL integrity snapshot recorded 0 orphan revisions and 0 orphan audit events for the database state observed at that time.
+- The API restart test independently verified the revision and audit counts for its specific case; it was not a new global orphan scan.
+- The earlier 23 December PowerShell background-job response output was not retained. The 24 December independent-session concurrency test is separately recorded above and does not rely on reconstructing those missing responses.
+- The controlled rollback test demonstrates service transaction atomicity after flush, not forced database-server failure behaviour.
+
+### V01-03 assessment
+
+**TECHNICAL VALIDATION PASS FOR THE TESTED POSTGRESQL DURABILITY, CONCURRENCY AND SERVICE-ROLLBACK BEHAVIOUR — FORMAL ACCEPTANCE PENDING.**
+
+This addendum supersedes the earlier statement that captured API restart evidence was outstanding. Historical entries are retained for traceability. No overall P01 acceptance is claimed.

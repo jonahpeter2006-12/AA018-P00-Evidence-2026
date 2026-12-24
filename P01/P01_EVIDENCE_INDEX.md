@@ -39,6 +39,9 @@ Checksum file: `repomix/P01-source-repomix.sha256`
 - Combined backend tests: 27 passed.
 - Frontend production build: PASS.
 - Official P00 golden routing oracle: 5/5 exact inputs matched expected recommendations and routes.
+- P01 API golden replay against PostgreSQL: all five official RQ-01 through RQ-05 recommendations and selected route-condition codes matched.
+- P01 golden replay persistence: five cases, five evaluation revisions, and five `CASE_EVALUATED` audit events; exactly one of each per fixture.
+- FastAPI legacy-route guard: legacy audit GET and valid purchase-routing POST both returned HTTP 404 with P01_TENANT_MODE=true.
 - Live PostgreSQL-backed tenant case list/detail isolation: PASS for tested cases.
 - Same-tenant, different-business-unit PostgreSQL-backed API validation: PASS; two units created separate cases under one tenant.
 - Cross-business-unit case-list isolation: PASS; each observed list excluded the other unit's case.
@@ -54,8 +57,8 @@ Checksum file: `repomix/P01-source-repomix.sha256`
 
 - V01-01: VALIDATED for the implemented P01 case workspace. PostgreSQL-backed API testing verified same-tenant, different-business-unit case creation, list isolation, and cross-unit detail denial (HTTP 404) in both directions. A read-only PostgreSQL query confirmed two cases under tenant `v01-tenant-isolation`, one per business unit, each with one evaluation revision and one audit event. Cross-tenant isolation, revoked-membership denial (HTTP 403), and missing-header denial (HTTP 401) were also demonstrated. No dedicated P01 jobs, search, or export endpoints are registered, so endpoint-level isolation for those capabilities is not applicable to the current implementation. Formal overall P01 acceptance remains pending.
 - V01-02: technical validation PASS for implemented role enforcement, PostgreSQL-backed denied-mutation auditing, cross-business-unit membership rejection, and bounded maker-checker policy fixtures. Formal acceptance remains pending. No production review/approval workflow is claimed.
-- V01-03 remains PARTIAL: concurrent evaluation execution documented; PostgreSQL advisory locking inspected; one logical case with ordered revisions and matching audit events verified; post-restart API history retrieval, rollback, and zero-orphan checks demonstrated. Original job response output was not retained; final acceptance review remains pending.
-- V01-04 remains PARTIAL: official P00 golden routing comparison passed 5/5; protected workspace screenshots captured; live legacy audit GET and purchase-routing POST both returned expected 404 responses with P01_TENANT_MODE=true; final acceptance review remains pending.
+- V01-03: TECHNICAL VALIDATION PASS for PostgreSQL-backed ordered concurrent revisions, service-level rollback after flush, and API history persistence across an application restart. The recorded integrity snapshot found zero orphan revisions and audit events. Rollback and orphan-check boundaries are stated in the validation report; formal acceptance remains pending.
+- V01-04 technical validation PASS: five official fixtures matched through the P01 PostgreSQL-backed API; five cases, revisions, and audit events verified; valid legacy GET and POST requests returned 404 with P01_TENANT_MODE=true. Formal acceptance remains pending.
 
 These results do not establish final P01 acceptance.
 
@@ -77,3 +80,56 @@ The following validation was reproduced after the previously indexed evidence:
 V01-02 disposition: technical validation pass for implemented P01 RBAC, durable denial auditing and bounded separation-of-duties policy checks; formal acceptance pending. No production review/approval workflow is claimed.
 
 Tested source state: the V01-02 validation changes to `backend/app/security/p01_auth.py` and `backend/tests/test_p01_case_workspace.py` were subsequently committed as application commit `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`. The refreshed Repomix at `repomix/P01-source-repomix.xml` represents that committed source revision. The application commit is locally committed; pushing it is pending authorization.
+
+## 24 December 2026 — P01 V01-04 PostgreSQL golden replay and legacy-route verification
+
+### Environment
+- P01 FastAPI application exercised with TestClient.
+- PostgreSQL validation database: aa018_v01_validation.
+- Tenant mode enabled with seeded development authentication.
+- This was a local validation run, not a deployed production endpoint test.
+
+### Official golden fixture replay
+
+| Fixture | Expected recommendation | Expected condition | Result |
+|---|---|---|---|
+| RQ-01 | REQUEST_INFO | MISSING_DATA | PASS |
+| RQ-02 | PREFERRED_SUPPLIER | CLEAN | PASS |
+| RQ-03 | BUDGET_REVIEW | BUDGET_FLAG | PASS |
+| RQ-04 | EXCEPTION_REVIEW | EXCEPTION | PASS |
+| RQ-05 | STANDARD_PROCUREMENT | CLEAN | PASS |
+
+All five recommendations and selected route-condition codes matched the official oracle.
+
+### PostgreSQL persistence verification
+
+Independent database queries confirmed:
+- Five procurement cases.
+- Five evaluation revisions.
+- Five CASE_EVALUATED audit events.
+- Exactly one case, revision, and audit event for each fixture.
+
+### Legacy-route isolation
+
+With `P01_TENANT_MODE=true`:
+- Legacy audit GET returned HTTP 404.
+- Legacy purchase-routing POST with a valid synthetic request body returned HTTP 404.
+
+### Assessment
+
+V01-04 technical validation is recorded as PASS for the checks above. This does not constitute overall P01 acceptance or reviewer approval. Formal acceptance remains pending.
+
+## 24 December 2026 — P01 V01-03 consolidated validation evidence
+
+The V01-03 validation report now consolidates:
+- PostgreSQL concurrency using two independent sessions and a synchronization barrier; one logical case, revisions 1 and 2, and two audit events.
+- Controlled service rollback after flush; an independent session found no case, revision or audit rows for the failed request.
+- Dedicated API restart on port 8011; before/after case and audit snapshots matched, with one persisted revision and one audit event.
+- The previously recorded PostgreSQL integrity snapshot with zero orphan revisions and zero orphan audit events.
+
+Evidence boundaries:
+- Rollback covers a controlled application exception after flush, not a forced database-server failure or crash during commit.
+- The zero-orphan result belongs to its recorded database snapshot and is not claimed as a new global scan during the API restart test.
+- The original 23 December background-job response output remains unavailable; the 24 December independent-session concurrency test is a separate reproduced result.
+
+V01-03 disposition: technical validation PASS for the tested PostgreSQL durability, concurrency and service-rollback behaviour; formal acceptance remains pending. See `P01_VALIDATION_STATUS.md` for the detailed procedure, identifiers and limitations. This does not declare overall P01 acceptance.
