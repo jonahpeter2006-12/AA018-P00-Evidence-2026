@@ -1,12 +1,12 @@
 # P01 Validation Status
 
-**Validation date:** 23 December 2026
+**Validation date:** 24 December 2026
 **Project:** AA018 — Purchase Request Routing Intelligence
 **Phase:** P01 — Identity and Case Workspace
 **Branch:** `p01-identity-case-workspace`
 **Accepted P00 base:** `d2be3b794d420e32706e337a0c39e70813ad9118`
-**P01 implementation commit:** `edc8fd7be6036ec0e2318f9d453597810ef2c28a`
-**Source status:** P01 implementation committed and pushed on `p01-identity-case-workspace`. Validation remains partial; formal P01 acceptance is not claimed.
+**P01 implementation commit:** `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`
+**Source status:** The earlier P01 baseline is published. The V01-02 permission update is committed locally as `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`; pushing this update is pending authorization. Validation remains partial; formal P01 acceptance is not claimed.
 
 ## 1. Validation summary
 
@@ -96,12 +96,12 @@ The live append-only audit migration `p01audit001` was applied to the developmen
 ## 5. Source and evidence limitations
 
 - Accepted P00 base revision: `d2be3b794d420e32706e337a0c39e70813ad9118`.
-- P01 implementation commit: `edc8fd7be6036ec0e2318f9d453597810ef2c28a`; branch is published.
+- P01 implementation commit: `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`; this V01-02 update is committed locally, while the branch baseline was previously published.
 - The frontend build and backend tests were run against the current working tree.
 - Existing Phase 3.1 screenshots are not represented as P01 protected-workspace evidence.
-- Fresh P01 source Repomix: `repomix/P01-source-repomix.xml` (70 files; 352,172 bytes).
-- Repomix SHA-256: `8BAD54127A41F97C986734E81AE2060B722EBE203E1351FDCD345ED08730B2F5`.
-- Application branch and commit are published; evidence repository publication is pending.
+- Refreshed P01 source Repomix: `repomix/P01-source-repomix.xml` (73 files; 375,257 bytes).
+- Repomix SHA-256: `4034E0666FE5520B5FD32C86D0D9F98EC2BC3F56883FE1E8D09AD5980160854E`.
+- The V01-02 application update is committed locally but not yet pushed; evidence repository publication is also pending.
 
 ## 6. Overall status
 
@@ -375,4 +375,4 @@ This assessment does not claim that deferred review actions have production endp
 
 This addendum supersedes earlier statements in this report that PostgreSQL-backed business-unit isolation was unverified, denied-mutation audit evidence was outstanding, or the combined regression baseline was 27 tests.
 
-It does not declare overall P01 acceptance. V01-03 and V01-04 remain subject to their own evidence and acceptance review. The application source changes described above remain uncommitted, and the existing Repomix is not a snapshot of this tested working-tree state.
+It does not declare overall P01 acceptance. V01-03 and V01-04 remain subject to their own evidence and acceptance review. The application source changes described above were subsequently committed as `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`. The refreshed Repomix at `repomix/P01-source-repomix.xml` represents that committed source revision. The application commit has not yet been pushed.

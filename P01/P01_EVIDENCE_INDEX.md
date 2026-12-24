@@ -1,15 +1,15 @@
 # P01 Evidence Index
 
-Date: 23 December 2026
+Date: 24 December 2026
 
 ## Source revision
 
 - Accepted P00 base revision: `d2be3b794d420e32706e337a0c39e70813ad9118`
 - P01 branch: `p01-identity-case-workspace`
-- P01 implementation commit: `edc8fd7be6036ec0e2318f9d453597810ef2c28a`
+- P01 implementation commit: `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`
 - Application repository: https://github.com/jonahpeter2006-12/AA018-Purchase-Request-Routing-Intelligence
 - Published branch: https://github.com/jonahpeter2006-12/AA018-Purchase-Request-Routing-Intelligence/tree/p01-identity-case-workspace
-- P01 implementation is committed and pushed. The accepted P00 base remains unchanged.
+- The earlier P01 baseline was published. The V01-02 permission update is committed locally as `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`; pushing this update is pending authorization. The accepted P00 base remains unchanged.
 ## Evidence files
 
 1. `P01_VALIDATION_STATUS.md` — validation results and acceptance gaps.
@@ -22,14 +22,14 @@ Date: 23 December 2026
 ## Repomix verification
 
 - File: `repomix/P01-source-repomix.xml`
-- File size: 352,172 bytes
-- Files packed: 70
-- Generated from Git-tracked files at the published P01 implementation commit.
+- File size: 375,257 bytes
+- Files packed: 73
+- Generated from the committed application source revision identified below; that revision is locally committed and not yet pushed.
 - Parsable XML mode: enabled.
 - Security scan: no suspicious files detected.
-- Source commit: `edc8fd7be6036ec0e2318f9d453597810ef2c28a`
+- Source commit: `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`
 
-SHA-256: `8BAD54127A41F97C986734E81AE2060B722EBE203E1351FDCD345ED08730B2F5`
+SHA-256: `4034E0666FE5520B5FD32C86D0D9F98EC2BC3F56883FE1E8D09AD5980160854E`
 
 Checksum file: `repomix/P01-source-repomix.sha256`
 ## Reproduced validation
@@ -76,4 +76,4 @@ The following validation was reproduced after the previously indexed evidence:
 
 V01-02 disposition: technical validation pass for implemented P01 RBAC, durable denial auditing and bounded separation-of-duties policy checks; formal acceptance pending. No production review/approval workflow is claimed.
 
-Tested source state: working tree based on app commit `d9b092fe0d473c14a2199bf62fa96fb79e98e51c`, with uncommitted changes to `backend/app/security/p01_auth.py` and `backend/tests/test_p01_case_workspace.py`. The previously indexed Repomix does not represent this tested state. A fresh source snapshot must be generated only after the source is frozen and committed.
+Tested source state: the V01-02 validation changes to `backend/app/security/p01_auth.py` and `backend/tests/test_p01_case_workspace.py` were subsequently committed as application commit `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`. The refreshed Repomix at `repomix/P01-source-repomix.xml` represents that committed source revision. The application commit is locally committed; pushing it is pending authorization.
