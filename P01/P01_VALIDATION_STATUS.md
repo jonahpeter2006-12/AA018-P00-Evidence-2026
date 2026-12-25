@@ -6,11 +6,11 @@
 **Branch:** `p01-identity-case-workspace`
 **Accepted P00 base:** `d2be3b794d420e32706e337a0c39e70813ad9118`
 **P01 implementation commit:** `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`
-**Source status:** The earlier P01 baseline is published. The V01-02 permission update is committed locally as `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`; pushing this update is pending authorization. Validation remains partial; formal P01 acceptance is not claimed.
+**Source status:** The exact tested application commit `3d8a07675aa73ddf61b2e75c64a114066fdd4b51` is published on `p01-identity-case-workspace` and matches the remote branch. The governing source snapshot is `P01/P01_SOURCE_REPOMIX_3d8a076.xml` (68 files; SHA-256 `156F9D8A07E922EC0706C268D7DEC8CF168CAF1DED13A3871D7F8C64CA91E2BD`). The evidence repository is published at commit `f628e17c0c59fa9a08ca70969fa4f1f518384035` on `main`. P01 technical completion has been acknowledged by the reviewer; formal P01 closure and P02 authorization remain pending reviewer confirmation.
 
 ## 1. Validation summary
 
-P01 implementation and validation are in progress. The checks below were reproduced against the current working tree. This report does not declare full P01 acceptance.
+P01 implementation and validation records support technical completion for the implemented scope. The reviewer acknowledged technical completion and recommended PASS WITH ACCEPTED LIMITATIONS, subject to bounded source and evidence reconciliation. The recorded checks are developer-executed validation; independent runtime re-execution is not claimed. Formal P01 closure and P02 authorization remain with the reviewer.
 
 ## 2. Reproduced passes
 
@@ -18,7 +18,8 @@ P01 implementation and validation are in progress. The checks below were reprodu
 |---|---|---|
 | P01 case workspace tests | PASS | 10 tests passed |
 | P00 workflow and graph regression tests | PASS | 17 tests passed |
-| Combined targeted backend tests | PASS | 27 tests passed |
+| Earlier combined targeted backend tests | PASS | 27 tests passed |
+| Full backend regression | PASS | 55 tests passed in 1.90 seconds |
 | Frontend production build | PASS | `tsc -b` and Vite build succeeded |
 | Live API health | PASS | `http://localhost:8010/health` returned healthy |
 | Live tenant case-list isolation | PASS | Tenant A returned 4 cases; Tenant B returned 0 |
@@ -105,22 +106,28 @@ No external procurement transactions, supplier changes, approvals, fund reservat
 
 The live append-only audit migration `p01audit001` was applied to the development PostgreSQL database. This does not constitute production deployment or production security certification.
 
-## 5. Source and evidence limitations
+## 5. Source and evidence traceability
 
 - Accepted P00 base revision: `d2be3b794d420e32706e337a0c39e70813ad9118`.
-- P01 implementation commit: `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`; this V01-02 update is committed locally, while the branch baseline was previously published.
-- The frontend build and backend tests were run against the current working tree.
-- Existing Phase 3.1 screenshots are not represented as P01 protected-workspace evidence.
-- Refreshed P01 source Repomix: `repomix/P01-source-repomix.xml` (73 files; 375,257 bytes).
-- Repomix SHA-256: `4034E0666FE5520B5FD32C86D0D9F98EC2BC3F56883FE1E8D09AD5980160854E`.
-- The V01-02 application update is committed locally but not yet pushed; evidence repository publication is also pending.
+- Exact tested P01 application commit: `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`, published on branch `p01-identity-case-workspace`.
+- Application repository: https://github.com/jonahpeter2006-12/AA018-Purchase-Request-Routing-Intelligence
+- Published evidence repository commit: `f628e17c0c59fa9a08ca70969fa4f1f518384035` on `main`.
+- Evidence repository: https://github.com/jonahpeter2006-12/AA018-P00-Evidence-2026
+- Governing source snapshot: `P01/P01_SOURCE_REPOMIX_3d8a076.xml`.
+- Governing Repomix package: 68 files; 367,842 bytes.
+- Governing Repomix SHA-256: `156F9D8A07E922EC0706C268D7DEC8CF168CAF1DED13A3871D7F8C64CA91E2BD`.
+- The governing Repomix is tied to the exact tested application commit above.
+- The canonical append-only audit migration is the tracked Alembic file `backend/alembic/versions/p01audit001_append_only_audit.py`, included in the tested application commit.
+- `p01audit001_apply.sql` is an untracked generated offline SQL rendering of that tracked Alembic migration. It is not a separate required migration or unique application behavior, so it is not required in the committed source package.
+- PostgreSQL verification scope is limited to the `p01audit001` append-only audit migration and runtime audit privileges. This report does not claim that every schema migration or database privilege was independently re-executed or audited.
+- Backend tests, frontend TypeScript validation, frontend production build, and golden-fixture results are developer-executed validation records. Independent reviewer runtime re-execution is not claimed.
+- Earlier references to `repomix/P01-source-repomix.xml` (73 files; SHA-256 `4034E0666FE5520B5FD32C86D0D9F98EC2BC3F56883FE1E8D09AD5980160854E`) and statements that application or evidence publication was pending are historical records. They are superseded as the current source-of-truth references by the published commits and governing Repomix identified above.
 
 ## 6. Overall status
 
-**P01: TECHNICAL IMPLEMENTATION VALIDATED IN PART — NOT YET SUBMITTED FOR FINAL ACCEPTANCE.**
+**P01: TECHNICAL COMPLETION ACKNOWLEDGED — PASS WITH ACCEPTED LIMITATIONS RECOMMENDED; FORMAL P01 ACCEPTANCE, CLOSURE AND P02 AUTHORIZATION PENDING REVIEWER CONFIRMATION.**
 
-The reproduced passes provide technical evidence for the implemented scope. Formal P01 acceptance, including reviewer disposition of the recorded scope boundaries and evidence limitations, remains pending.
-
+The reviewer has acknowledged technical completion and requested bounded source and evidence reconciliation. This report records the published source revision, evidence revision, governing Repomix and the stated database-verification boundary. It does not represent formal P01 acceptance or independent runtime re-execution.
 ## 23 December 2026 — Post-restart API history verification
 
 Live PostgreSQL container: `aa018-p01-postgres` — healthy.
@@ -301,6 +308,8 @@ Same external request ID isolation across tenants, case-list isolation, and case
 - Packed files: 70
 - Repomix bytes: 352,172
 - SHA-256: `8BAD54127A41F97C986734E81AE2060B722EBE203E1351FDCD345ED08730B2F5`
+
+This 70-file Repomix reference is an intermediate historical snapshot. It is superseded by the governing 68-file artifact P01/P01_SOURCE_REPOMIX_3d8a076.xml, tied to tested source commit 3d8a07675aa73ddf61b2e75c64a114066fdd4b51.
 - Generated from Git-tracked files at the committed source revision.
 - Security scan: no suspicious files detected.
 
@@ -387,7 +396,7 @@ This assessment does not claim that deferred review actions have production endp
 
 This addendum supersedes earlier statements in this report that PostgreSQL-backed business-unit isolation was unverified, denied-mutation audit evidence was outstanding, or the combined regression baseline was 27 tests.
 
-It does not declare overall P01 acceptance. V01-03 and V01-04 remain subject to their own evidence and acceptance review. The application source changes described above were subsequently committed as `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`. The refreshed Repomix at `repomix/P01-source-repomix.xml` represents that committed source revision. The application commit has not yet been pushed.
+Historical publication note: At the time this addendum was written, the application commit had not yet been pushed and the referenced `repomix/P01-source-repomix.xml` was the then-current snapshot. That publication status and Repomix reference have since been superseded. The exact tested application commit is now published, and the governing snapshot is `P01/P01_SOURCE_REPOMIX_3d8a076.xml`, identified in Section 5. This historical addendum does not declare overall P01 acceptance.
 
 ## 24 December 2026 — P01 V01-03 PostgreSQL transaction, concurrency and API restart validation
 

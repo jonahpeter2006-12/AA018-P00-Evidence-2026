@@ -1,5 +1,8 @@
 # P01 Evidence Index
 
+**Current disposition:** The reviewer has acknowledged P01 technical completion and recommended PASS WITH ACCEPTED LIMITATIONS, subject to bounded source and evidence reconciliation. Earlier statements that technical validation or publication was still pending are historical records. Formal P01 closure and P02 authorization remain pending reviewer confirmation.
+
+
 Date: 24 December 2026
 
 ## Source revision
@@ -9,11 +12,11 @@ Date: 24 December 2026
 - P01 implementation commit: `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`
 - Application repository: https://github.com/jonahpeter2006-12/AA018-Purchase-Request-Routing-Intelligence
 - Published branch: https://github.com/jonahpeter2006-12/AA018-Purchase-Request-Routing-Intelligence/tree/p01-identity-case-workspace
-- The earlier P01 baseline was published. The V01-02 permission update is committed locally as `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`; pushing this update is pending authorization. The accepted P00 base remains unchanged.
+- The exact tested application commit `3d8a07675aa73ddf61b2e75c64a114066fdd4b51` is published on the P01 branch and matches the remote branch. The accepted P00 base remains unchanged.
 ## Evidence files
 
 1. `P01_VALIDATION_STATUS.md` — validation results and acceptance gaps.
-2. `P01-source-repomix.xml` — source snapshot with working-tree diffs.
+2. `P01_SOURCE_REPOMIX_3d8a076.xml` — governing 68-file source snapshot tied to the exact tested application commit.
 3. `P00_GOLDEN_ORACLE_COMPARISON.md` — exact official P00 routing oracle comparison (5/5 PASS).
 4. `P01_EVIDENCE_INDEX.md` — this index.
 5. `P01-01-tenant-a-case-workspace.png` — Tenant A analyst identity and persisted case workspace.
@@ -21,17 +24,28 @@ Date: 24 December 2026
 
 ## Repomix verification
 
-- File: `repomix/P01-source-repomix.xml`
-- File size: 375,257 bytes
-- Files packed: 73
-- Generated from the committed application source revision identified below; that revision is locally committed and not yet pushed.
-- Parsable XML mode: enabled.
-- Security scan: no suspicious files detected.
-- Source commit: `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`
+- Governing file: `P01/P01_SOURCE_REPOMIX_3d8a076.xml`
+- File size: 367,842 bytes
+- Files packed: 68
+- Exact application source commit: `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`
+- Application branch: `p01-identity-case-workspace`
+- SHA-256: `156F9D8A07E922EC0706C268D7DEC8CF168CAF1DED13A3871D7F8C64CA91E2BD`
+- The application commit is published and the remote branch was verified to match it.
+- The evidence repository is published at commit `f628e17c0c59fa9a08ca70969fa4f1f518384035`; the local `main` branch was verified to match `origin/main`.
 
-SHA-256: `4034E0666FE5520B5FD32C86D0D9F98EC2BC3F56883FE1E8D09AD5980160854E`
+### Source reproducibility and migration note
 
-Checksum file: `repomix/P01-source-repomix.sha256`
+The append-only audit migration is included in the tested application commit as the tracked Alembic migration `backend/alembic/versions/p01audit001_append_only_audit.py`.
+
+The untracked `p01audit001_apply.sql` is a generated offline SQL rendering of that migration, not a separate required migration. The tracked Alembic migration is the canonical committed source.
+
+Only the `p01audit001` append-only audit migration and runtime audit privileges were independently verified in the PostgreSQL validation database. This does not claim independent verification of every schema migration or database privilege.
+
+### Superseded historical packaging references
+
+Earlier references in this index to `repomix/P01-source-repomix.xml` (73 files; 375,257 bytes; SHA-256 `4034E0666FE5520B5FD32C86D0D9F98EC2BC3F56883FE1E8D09AD5980160854E`) describe an earlier packaging snapshot. They are retained as historical provenance and are superseded by the governing 68-file Repomix identified above.
+
+Earlier statements that the application commit or evidence repository publication was pending are also historical. The published application and evidence commits are identified above.
 ## Reproduced validation
 
 - P01 workspace tests: 10 passed.
@@ -79,7 +93,7 @@ The following validation was reproduced after the previously indexed evidence:
 
 V01-02 disposition: technical validation pass for implemented P01 RBAC, durable denial auditing and bounded separation-of-duties policy checks; formal acceptance pending. No production review/approval workflow is claimed.
 
-Tested source state: the V01-02 validation changes to `backend/app/security/p01_auth.py` and `backend/tests/test_p01_case_workspace.py` were subsequently committed as application commit `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`. The refreshed Repomix at `repomix/P01-source-repomix.xml` represents that committed source revision. The application commit is locally committed; pushing it is pending authorization.
+Historical source publication note: The V01-02 validation changes to `backend/app/security/p01_auth.py` and `backend/tests/test_p01_case_workspace.py` were committed as application commit `3d8a07675aa73ddf61b2e75c64a114066fdd4b51`. At the time this addendum was written, publication was pending and the referenced `repomix/P01-source-repomix.xml` was the then-current snapshot. The application commit is now published. The governing source snapshot is `P01/P01_SOURCE_REPOMIX_3d8a076.xml`, as recorded in the current Repomix verification section.
 
 ## 24 December 2026 — P01 V01-04 PostgreSQL golden replay and legacy-route verification
 
